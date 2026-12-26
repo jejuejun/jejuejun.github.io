@@ -812,6 +812,111 @@ a.btn-cta:focus-visible,a.btn-cta-line:focus-visible{outline-color:rgba(242,100,
 @media (max-width:560px){
   .school-grid{grid-template-columns:1fr}
 }
+
+/* ---------- 필독 가이드 (#guide) · 생활 가이드 (#living) ---------- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.main-nav li{position:relative}
+.nav-caret{font-size:10px;margin-left:1px;display:inline-block;transform:translateY(-1px)}
+.nav-guide-menu{display:none}
+@media (min-width:1101px){
+  .nav-guide-li:hover .nav-guide-menu,.nav-guide-li:focus-within .nav-guide-menu{display:block;position:absolute;left:0;top:calc(100% + 8px);z-index:75;min-width:216px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(14,42,71,.16);padding:6px}
+  .nav-guide-li .nav-guide-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+  .nav-guide-li .nav-guide-menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:800;color:var(--navy);text-decoration:none;white-space:nowrap}
+  .nav-guide-li .nav-guide-menu a small{font-size:11.5px;font-weight:700;color:var(--muted)}
+  .nav-guide-li .nav-guide-menu a:hover{background:var(--sky-pale);color:var(--navy)}
+}
+@media (max-width:1100px){
+  .main-nav.open .nav-guide-li{margin:0}
+  .main-nav.open .nav-guide-menu{display:block;position:static;background:var(--sky-mist);border:none;box-shadow:none;border-radius:0;padding:0 0 4px 14px}
+  .main-nav.open .nav-guide-menu a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px;font-weight:800;color:var(--navy);text-decoration:none;border-radius:0}
+  .main-nav.open .nav-guide-menu a small{font-size:12px;font-weight:700;color:var(--muted)}
+}
+
+.guide-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+.fg-tabs{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.fg-tab{display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--body);font-size:13.5px;font-weight:800;cursor:pointer;line-height:1.3;letter-spacing:-.02em;transition:background .15s,border-color .15s,color .15s;max-width:100%}
+.fg-tab .cnt{font-size:11.5px;font-weight:800;color:var(--muted)}
+.fg-tab:hover{border-color:var(--sky);background:var(--sky-mist);color:var(--navy)}
+.fg-tab.is-active{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 6px 14px rgba(14,42,71,.16)}
+.fg-tab.is-active .cnt{color:var(--gold)}
+
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gcard{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0;box-shadow:0 4px 14px rgba(14,42,71,.05);transition:box-shadow .15s,transform .15s,border-color .15s}
+.gcard:hover{box-shadow:var(--shadow);border-color:var(--sky-line);transform:translateY(-2px)}
+.gcard.is-hidden{display:none}
+.gcard-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.gbadge-pick{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--cta);color:#fff;line-height:1.5;white-space:nowrap}
+.gcat{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--sky-pale);color:var(--sky-deep);border:1px solid var(--sky-line);line-height:1.5;white-space:nowrap}
+.gcard-title{margin:2px 0 0;font-size:16px;font-weight:800;color:var(--navy);line-height:1.45;letter-spacing:-.025em}
+.gcard-date{margin:0;font-size:12.5px;font-weight:700;color:var(--muted)}
+.gcard-why{margin:0;font-size:13.5px;line-height:1.65;color:var(--body);flex:1 1 auto}
+.gcard-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--sky-line);background:var(--sky-pale);color:var(--sky-deep);font-size:13.5px;font-weight:800;text-decoration:none;line-height:1.3}
+.gcard-link:hover{background:var(--sky);border-color:var(--sky);color:#fff}
+.guide-empty,.living-empty{text-align:center;padding:34px 20px;background:#fff;border:1.5px dashed var(--sky-line);border-radius:18px}
+.guide-empty h3,.living-empty h3{margin:0 0 6px;font-size:18px;font-weight:800;color:var(--navy)}
+.guide-empty p,.living-empty p{margin:0;font-size:14px;color:var(--body)}
+.guide-bottom{display:flex;justify-content:center;margin-top:20px}
+
+.living-tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.ltip{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(135deg,#fff,var(--sky-mist));border:1px solid var(--sky-line);border-left:4px solid var(--sky);border-radius:14px;padding:13px 16px;min-width:0}
+.ltip-ico{flex:none;width:26px;height:26px;border-radius:8px;background:var(--sky-pale);color:var(--sky-deep);display:grid;place-items:center;font-size:13px;font-weight:900;margin-top:1px}
+.ltip p{margin:0;font-size:13.5px;line-height:1.65;color:var(--body)}
+.ltip strong{display:block;color:var(--navy);font-weight:800;font-size:14px;letter-spacing:-.02em;margin-bottom:2px}
+
+.living-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.living-search{position:relative;flex:1 1 280px;min-width:0}
+.living-search > svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+#livingSearch{width:100%;height:48px;padding:0 44px 0 40px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14.5px;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+#livingSearch::-webkit-search-cancel-button,#livingSearch::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+#livingSearch::placeholder{color:#8CA3B8}
+#livingSearch:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(43,132,212,.18)}
+.living-meta{margin:4px 0 12px;font-size:13.5px;font-weight:700;color:var(--body)}
+.living-meta strong{color:var(--navy);font-weight:800}
+.living-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lvcard{display:flex;flex-direction:column;gap:7px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;box-shadow:0 4px 14px rgba(14,42,71,.04)}
+.lvcard.is-hidden{display:none}
+.lv-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.lv-name{margin:0;font-size:16px;font-weight:800;color:var(--navy);line-height:1.4;letter-spacing:-.025em;min-width:0;overflow-wrap:anywhere}
+.lv-badge{flex:none;display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;line-height:1.5;white-space:nowrap;margin-top:2px}
+.lv-badge-changed{background:var(--sky-pale);color:var(--sky-deep);border:1px solid var(--sky-line)}
+.lv-badge-unv{background:#EEF2F6;color:var(--navy-800);border:1px solid #C9D7E5}
+.lv-addr{margin:0;font-size:13px;line-height:1.55;color:var(--body)}
+.lv-addr small{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
+.lv-hours{margin:0;font-size:12.5px;line-height:1.6;color:var(--body);background:var(--sky-mist);border-radius:9px;padding:6px 9px}
+.lv-hours b{color:var(--sky-deep);font-weight:800;margin-right:6px;font-size:11.5px}
+.lv-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.lv-tel{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:7px 12px;border-radius:11px;border:1.5px solid var(--sky-line);background:#fff;color:var(--navy);font-size:13px;font-weight:800;text-decoration:none;line-height:1.3;letter-spacing:-.02em}
+.lv-tel svg{flex:none;color:var(--sky-dark)}
+.lv-tel:hover{background:var(--sky-pale);border-color:var(--sky)}
+.lv-tel-alt{background:var(--sky-mist);color:var(--body);font-weight:700;font-size:12.5px}
+.lv-site{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 12px;border-radius:11px;border:1.5px solid var(--sky-line);background:var(--sky-pale);color:var(--sky-deep);font-size:13px;font-weight:800;text-decoration:none;line-height:1.3}
+.lv-site:hover{background:var(--sky);border-color:var(--sky);color:#fff}
+.lv-unv{margin-top:2px;background:var(--sky-mist);border:1px dashed var(--sky-line);border-radius:11px;padding:9px 11px;font-size:12.5px;line-height:1.6;color:var(--body)}
+.lv-unv strong{display:block;color:var(--navy);font-size:13px;font-weight:800}
+.lv-altlabel{margin:0;font-size:11.5px;font-weight:800;color:var(--muted)}
+.lv-note{margin:2px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
+.living-foot{margin:18px 0 0;font-size:12px;color:var(--muted);line-height:1.7}
+
+@media (max-width:1024px){
+  .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .guide-grid{grid-template-columns:1fr}
+  .living-tips{grid-template-columns:1fr}
+  .living-grid{grid-template-columns:1fr}
+  .living-tools{align-items:stretch}
+  .living-search{flex:1 1 100%;order:-1}
+  .fg-tab{min-height:40px;padding:7px 11px;font-size:13px}
+  .gcard{padding:16px}
+  .lvcard{padding:15px 14px}
+  .guide-bottom .btn{width:100%}
+}
+@media (max-width:380px){
+  .fg-tab{font-size:12.5px;padding:7px 10px}
+  .ltip{padding:12px 13px}
+  .lv-tel,.lv-site{font-size:12.5px;padding:7px 10px}
+}
+
 </style>
 <!-- 지도 공급자 설정: 기본 google(표준 임베드, 키 불필요) / 네이버 지도는 ncpClientId만 넣고 provider를 "naver"로 -->
 <script>
@@ -862,10 +967,16 @@ window.JEJUEJUN_MAP_CONFIG = {
       <ul>
         <li><a class="nav-match" href="#match">맞춤 찾기</a></li>
         <li><a href="#complex">단지별 매물</a></li>
-        <li><a href="#register">상시 매물접수</a></li>
+        <li><a href="#register">매물접수</a></li>
         <li><a href="#report">실거래 리포트</a></li>
+        <li class="nav-guide-li"><a class="nav-guide" href="#guide" aria-haspopup="true">가이드 <span class="nav-caret" aria-hidden="true">▾</span></a>
+          <div class="nav-guide-menu">
+            <a href="#guide">필독 가이드 <small>블로그 21편</small></a>
+            <a href="#living">생활 가이드 <small>시설 56곳</small></a>
+          </div>
+        </li>
         <li><a href="#story">대표 철학</a></li>
-        <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="#visit">오시는 길</a></li>
       </ul>
     </nav>
@@ -3817,6 +3928,834 @@ window.JEJUEJUN_MAP_CONFIG = {
   </div>
 </section>
 
+<!-- ================= 필독 가이드 (블로그 추천 21편) ================= -->
+<section class="section section-alt" id="guide" aria-labelledby="guide-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">BLOG GUIDE · 필독 가이드 21편</span>
+      <h2 id="guide-title">필독 가이드 · 제주이준부동산 블로그<span class="count-pill">21편</span></h2>
+      <p>제주이준부동산 블로그 1,401편 가운데, <strong>제주 영어교육도시에 오기 전에 꼭 읽으면 좋은 글 21편</strong>을 골랐습니다. 처음이시면 <strong>1순위 추천 14편</strong>부터 보고, 주제별 탭으로 필요한 글을 찾아보세요.</p>
+    </div>
+
+    <div class="guide-tools">
+      <div class="fg-tabs" role="group" aria-label="필독 가이드 주제 분류">
+        <button type="button" class="fg-tab is-active" data-filter="all" data-label="전체" aria-pressed="true">전체 <span class="cnt">21</span></button>
+        <button type="button" class="fg-tab" data-filter="school" data-label="학교·정착" aria-pressed="false">학교·정착 <span class="cnt">3</span></button>
+        <button type="button" class="fg-tab" data-filter="contract" data-label="계약·보증금 보호" aria-pressed="false">계약·보증금 보호 <span class="cnt">12</span></button>
+        <button type="button" class="fg-tab" data-filter="housing" data-label="단지·세금·주택" aria-pressed="false">단지·세금·주택 <span class="cnt">4</span></button>
+        <button type="button" class="fg-tab" data-filter="market" data-label="시장 동향" aria-pressed="false">시장 동향 <span class="cnt">2</span></button>
+      </div>
+    </div>
+
+    <div class="guide-grid" id="guideGrid">
+      <article class="gcard" data-cat="school" data-top="1">
+        <div class="gcard-top"><span class="gbadge-pick">1순위 추천</span><span class="gcat">학교·정착</span></div>
+        <h3 class="gcard-title">제주국제학교 4곳 비교 분석(NLCS,BHA,SJA,KIS) 학비부터 진학 실적까지 총정리</h3>
+        <p class="gcard-date"><time datetime="2026-01-19">2026.01.19</time></p>
+        <p class="gcard-why">국제학교 4곳의 교육 과정·학비·진학 결과를 한 편에서 비교합니다.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224152142835" target="_blank" rel="noopener" aria-label="제주국제학교 4곳 비교 분석(NLCS,BHA,SJA,KIS) 학비부터 진학 실적까지 총정리 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="housing" data-top="1">
+        <div class="gcard-top"><span class="gbadge-pick">1순위 추천</span><span class="gcat">단지·세금·주택</span></div>
+        <h3 class="gcard-title">제주영어교육도시 삼정지에듀 3년 실거래가 시세와 최저 호가 정리</h3>
+        <p class="gcard-date"><time datetime="2026-12-26">2026.12.26</time></p>
+        <p class="gcard-why">삼정지에듀 3년 실거래가와 최저 호가, 전세가율까지 단지 하나로 정리했습니다.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224529616896" target="_blank" rel="noopener" aria-label="제주영어교육도시 삼정지에듀 3년 실거래가 시세와 최저 호가 정리 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="housing" data-top="1">
+        <div class="gcard-top"><span class="gbadge-pick">1순위 추천</span><span class="gcat">단지·세금·주택</span></div>
+        <h3 class="gcard-title">제주 단독주택 정화조 확인법과 하수직연결 구분 기준</h3>
+        <p class="gcard-date"><time datetime="2026-12-24">2026.12.24</time></p>
+        <p class="gcard-why">단독주택·타운하우스 계약 전에 정화조와 하수 직연결을 확인하는 법.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224528111997" target="_blank" rel="noopener" aria-label="제주 단독주택 정화조 확인법과 하수직연결 구분 기준 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="contract" data-top="1">
+        <div class="gcard-top"><span class="gbadge-pick">1순위 추천</span><span class="gcat">계약·보증금 보호</span></div>
+        <h3 class="gcard-title">월세나 연세 계약 남았지만 중도퇴실 쉽게 보면 안 되는 이유</h3>
+        <p class="gcard-date"><time datetime="2025-12-28">2025.12.28</time></p>
+        <p class="gcard-why">월세·연세 계약 중간에 나갈 때 생기는 부담과 꼭 넣을 특약을 풀었습니다.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224123619397" target="_blank" rel="noopener" aria-label="월세나 연세 계약 남았지만 중도퇴실 쉽게 보면 안 되는 이유 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="school" data-top="1">
+        <div class="gcard-top"><span class="gbadge-pick">1순위 추천</span><span class="gcat">학교·정착</span></div>
+        <h3 class="gcard-title">미인가 국제학교 폐쇄 명령 본격화, 이행강제금과 학부모 확인사항 총정리</h3>
+        <p class="gcard-date"><time datetime="2026-11-25">2026.11.25</time></p>
+        <p class="gcard-why">인가된 국제학교 7곳과 미인가 시설의 단계별 처분, 학부모가 확인할 점.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224490228194" target="_blank" rel="noopener" aria-label="미인가 국제학교 폐쇄 명령 본격화, 이행강제금과 학부모 확인사항 총정리 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="contract" data-top="1">
+        <div class="gcard-top"><span class="gbadge-pick">1순위 추천</span><span class="gcat">계약·보증금 보호</span></div>
+        <h3 class="gcard-title">임대차 계약 체크리스트, 전세 월세 계약 전 필수 확인 서류 및 특약 정리</h3>
+        <p class="gcard-date"><time datetime="2026-01-11">2026.01.11</time></p>
+        <p class="gcard-why">계약 전 확인 서류부터 특약까지, 순서대로 챙길 것을 모았습니다.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224141005469" target="_blank" rel="noopener" aria-label="임대차 계약 체크리스트, 전세 월세 계약 전 필수 확인 서류 및 특약 정리 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="contract" data-top="1">
+        <div class="gcard-top"><span class="gbadge-pick">1순위 추천</span><span class="gcat">계약·보증금 보호</span></div>
+        <h3 class="gcard-title">전입신고와 확정일자가 내 보증금을 100% 지켜주지 못하는 이유</h3>
+        <p class="gcard-date"><time datetime="2026-10-05">2026.10.05</time></p>
+        <p class="gcard-why">전입신고와 확정일자만으로 보증금이 다 지켜지지 않는 경우를 설명합니다.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224431540793" target="_blank" rel="noopener" aria-label="전입신고와 확정일자가 내 보증금을 100% 지켜주지 못하는 이유 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="contract" data-top="1">
+        <div class="gcard-top"><span class="gbadge-pick">1순위 추천</span><span class="gcat">계약·보증금 보호</span></div>
+        <h3 class="gcard-title">임차권등기명령 요건과 자주 착각하는 주의사항</h3>
+        <p class="gcard-date"><time datetime="2026-09-21">2026.09.21</time></p>
+        <p class="gcard-why">보증금을 못 받은 채 이사할 때 임차권등기명령 요건과 순서를 짚었습니다.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224417766515" target="_blank" rel="noopener" aria-label="임차권등기명령 요건과 자주 착각하는 주의사항 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="contract" data-top="1">
+        <div class="gcard-top"><span class="gbadge-pick">1순위 추천</span><span class="gcat">계약·보증금 보호</span></div>
+        <h3 class="gcard-title">보증금 못 받고 먼저 이사할 때, 확정일자와 전입신고 처리 기준 총정리</h3>
+        <p class="gcard-date"><time datetime="2026-11-29">2026.11.29</time></p>
+        <p class="gcard-why">보증금을 못 받고 먼저 이사할 때 확정일자와 전입신고 처리 기준.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224495823815" target="_blank" rel="noopener" aria-label="보증금 못 받고 먼저 이사할 때, 확정일자와 전입신고 처리 기준 총정리 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="housing" data-top="1">
+        <div class="gcard-top"><span class="gbadge-pick">1순위 추천</span><span class="gcat">단지·세금·주택</span></div>
+        <h3 class="gcard-title">오피스텔 관리비 비싼 이유 알려드림</h3>
+        <p class="gcard-date"><time datetime="2026-07-18">2026.07.18</time></p>
+        <p class="gcard-why">아이파크스위트 같은 오피스텔 관리비가 왜 비싼지 알기 쉽게 풀었습니다.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224346913569" target="_blank" rel="noopener" aria-label="오피스텔 관리비 비싼 이유 알려드림 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="housing" data-top="1">
+        <div class="gcard-top"><span class="gbadge-pick">1순위 추천</span><span class="gcat">단지·세금·주택</span></div>
+        <h3 class="gcard-title">라온프라이빗타운 콘도 매매시 알아야 할 건물분부가세 가이드</h3>
+        <p class="gcard-date"><time datetime="2026-06-24">2026.06.24</time></p>
+        <p class="gcard-why">라온프라이빗타운 콘도 매매 때 챙길 건물분 부가가세를 정리했습니다.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224324862482" target="_blank" rel="noopener" aria-label="라온프라이빗타운 콘도 매매시 알아야 할 건물분부가세 가이드 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="contract" data-top="1">
+        <div class="gcard-top"><span class="gbadge-pick">1순위 추천</span><span class="gcat">계약·보증금 보호</span></div>
+        <h3 class="gcard-title">네이버 전세보증보험 가입 방법과 혜택 쉽게 정리</h3>
+        <p class="gcard-date"><time datetime="2026-07-29">2026.07.29</time></p>
+        <p class="gcard-why">네이버에서 전세보증보험에 가입하는 방법과 혜택을 쉽게 정리했습니다.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224361974346" target="_blank" rel="noopener" aria-label="네이버 전세보증보험 가입 방법과 혜택 쉽게 정리 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="contract" data-top="1">
+        <div class="gcard-top"><span class="gbadge-pick">1순위 추천</span><span class="gcat">계약·보증금 보호</span></div>
+        <h3 class="gcard-title">HUG 전월세 안심신탁 참여 조건과 실무 체크포인트</h3>
+        <p class="gcard-date"><time datetime="2026-12-22">2026.12.22</time></p>
+        <p class="gcard-why">2026년에 새로 나온 HUG 전월세 안심신탁 참여 조건과 실무 체크포인트.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224525251657" target="_blank" rel="noopener" aria-label="HUG 전월세 안심신탁 참여 조건과 실무 체크포인트 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="market" data-top="1">
+        <div class="gcard-top"><span class="gbadge-pick">1순위 추천</span><span class="gcat">시장 동향</span></div>
+        <h3 class="gcard-title">제주 주택시장 거래 절벽 심화, 10월 통계로 본 매매 전월세 공급 현황 분석</h3>
+        <p class="gcard-date"><time datetime="2026-12-02">2026.12.02</time></p>
+        <p class="gcard-why">제주 매매·전월세 거래와 인허가 통계로 본 최근 시장 흐름.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224499961433" target="_blank" rel="noopener" aria-label="제주 주택시장 거래 절벽 심화, 10월 통계로 본 매매 전월세 공급 현황 분석 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="school" data-top="0">
+        <div class="gcard-top"><span class="gcat">학교·정착</span></div>
+        <h3 class="gcard-title">제주도 아파트 연세 구하는 꿀팁</h3>
+        <p class="gcard-date"><time datetime="2025-10-22">2025.10.22</time></p>
+        <p class="gcard-why">연세가 처음인 학부모·임차인을 위한 연세 구하는 요령.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224048607456" target="_blank" rel="noopener" aria-label="제주도 아파트 연세 구하는 꿀팁 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="contract" data-top="0">
+        <div class="gcard-top"><span class="gcat">계약·보증금 보호</span></div>
+        <h3 class="gcard-title">전세 계약 특약 총정리 하자 보수와 보증금 반환까지</h3>
+        <p class="gcard-date"><time datetime="2025-06-12">2025.06.12</time></p>
+        <p class="gcard-why">하자 보수와 보증금 반환까지 전세 계약 특약 문구를 정리했습니다.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/223895767754" target="_blank" rel="noopener" aria-label="전세 계약 특약 총정리 하자 보수와 보증금 반환까지 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="contract" data-top="0">
+        <div class="gcard-top"><span class="gcat">계약·보증금 보호</span></div>
+        <h3 class="gcard-title">임대인이 보증금 안 돌려줄 때 해결 방법</h3>
+        <p class="gcard-date"><time datetime="2026-05-20">2026.05.20</time></p>
+        <p class="gcard-why">내용증명과 갱신 거절 통보 등 보증금을 돌려받는 절차.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224290487613" target="_blank" rel="noopener" aria-label="임대인이 보증금 안 돌려줄 때 해결 방법 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="contract" data-top="0">
+        <div class="gcard-top"><span class="gcat">계약·보증금 보호</span></div>
+        <h3 class="gcard-title">월세 구할 때 근저당 확인 안 하면 보증금 날릴 수도 있습니다</h3>
+        <p class="gcard-date"><time datetime="2026-05-01">2026.05.01</time></p>
+        <p class="gcard-why">소액임차인 최우선변제 기준과 근저당 설정일이 중요한 이유.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224270681711" target="_blank" rel="noopener" aria-label="월세 구할 때 근저당 확인 안 하면 보증금 날릴 수도 있습니다 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="contract" data-top="0">
+        <div class="gcard-top"><span class="gcat">계약·보증금 보호</span></div>
+        <h3 class="gcard-title">인터넷 신탁원부 발급 방법과 반드시 확인해야 하는 이유</h3>
+        <p class="gcard-date"><time datetime="2026-03-05">2026.03.05</time></p>
+        <p class="gcard-why">소유자가 신탁회사인 집에 계약하기 전에 확인할 신탁원부 발급 방법.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224204384941" target="_blank" rel="noopener" aria-label="인터넷 신탁원부 발급 방법과 반드시 확인해야 하는 이유 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="contract" data-top="0">
+        <div class="gcard-top"><span class="gcat">계약·보증금 보호</span></div>
+        <h3 class="gcard-title">등기부등본만 믿다가 큰일 납니다! 확실한 근저당 말소 확인 방법 대공개</h3>
+        <p class="gcard-date"><time datetime="2026-02-14">2026.02.14</time></p>
+        <p class="gcard-why">등기부등본에서 끝내지 않고 근저당 말소까지 확인하는 방법.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224183308566" target="_blank" rel="noopener" aria-label="등기부등본만 믿다가 큰일 납니다! 확실한 근저당 말소 확인 방법 대공개 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+      <article class="gcard" data-cat="market" data-top="0">
+        <div class="gcard-top"><span class="gcat">시장 동향</span></div>
+        <h3 class="gcard-title">2026년 부동산 시장의 뜨거운 감자, 등기부등본 열람 수수료 인상</h3>
+        <p class="gcard-date"><time datetime="2026-11-19">2026.11.19</time></p>
+        <p class="gcard-why">등기부등본 열람 수수료가 2026년 11월 23일부터 오른 내용을 정리했습니다.</p>
+        <a class="gcard-link" href="https://blog.naver.com/jejuland_realestate/224482300447" target="_blank" rel="noopener" aria-label="2026년 부동산 시장의 뜨거운 감자, 등기부등본 열람 수수료 인상 블로그에서 읽기 (새 창)">블로그에서 읽기 ↗</a>
+      </article>
+    </div>
+    <div class="guide-empty" id="guideEmpty" hidden>
+      <h3>이 분류에는 아직 글이 없어요</h3>
+      <p>다른 주제 탭을 눌러 보시면 21편을 모두 보실 수 있습니다.</p>
+    </div>
+
+    <div class="guide-bottom">
+      <a class="btn btn-outline" href="https://blog.naver.com/jejuland_realestate" target="_blank" rel="noopener">전체 블로그 글 보러가기 ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 영어교육도시 생활 가이드 (56곳 최신 검증) ================= -->
+<section class="section" id="living" aria-labelledby="living-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">LIVING GUIDE · 2026-12-26 최신 검증 기준</span>
+      <h2 id="living-title">영어교육도시 정착·생활 가이드<span class="count-pill">56곳</span></h2>
+      <p><strong>2026년 12월 26일 최신 검증 기준</strong>입니다. 제주 영어교육도시와 인근(대정읍·안덕면·한경면)의 국제학교·병원·약국·행정기관·마트·세탁소·세차장·관리사무소 56곳을 정리했습니다. 확인된 전화번호는 눌러서 바로 걸 수 있습니다.</p>
+    </div>
+
+    <div class="living-tips" aria-label="생활 꿀팁">
+      <div class="ltip">
+        <span class="ltip-ico" aria-hidden="true">1</span>
+        <p><strong>프라임약국 공공심야약국</strong> 평일 밤 20:00~23:00까지 운영합니다(일요일도 20:00~23:00, 약국 안내 기준). 방문 전에 전화로 확인하는 게 좋습니다.</p>
+      </div>
+      <div class="ltip">
+        <span class="ltip-ico" aria-hidden="true">2</span>
+        <p><strong>대정읍 이동민원실 입구 24시간 무인민원발급기</strong> 주민등록등본·가족관계증명서 등을 24시간 발급받을 수 있습니다. 등기부등본(등기사항증명서)은 발급되지 않습니다.</p>
+      </div>
+    </div>
+
+    <div class="living-tools">
+      <div class="fg-tabs" role="group" aria-label="생활 가이드 분류">
+        <button type="button" class="fg-tab is-active" data-filter="all" data-label="전체" aria-pressed="true">전체 <span class="cnt">56</span></button>
+        <button type="button" class="fg-tab" data-filter="schools" data-label="국제학교" aria-pressed="false">국제학교 <span class="cnt">5</span></button>
+        <button type="button" class="fg-tab" data-filter="hospitals" data-label="병원·의원" aria-pressed="false">병원·의원 <span class="cnt">10</span></button>
+        <button type="button" class="fg-tab" data-filter="pharmacies" data-label="약국" aria-pressed="false">약국 <span class="cnt">4</span></button>
+        <button type="button" class="fg-tab" data-filter="gov" data-label="행정기관" aria-pressed="false">행정기관 <span class="cnt">11</span></button>
+        <button type="button" class="fg-tab" data-filter="marts" data-label="마트" aria-pressed="false">마트 <span class="cnt">4</span></button>
+        <button type="button" class="fg-tab" data-filter="laundry" data-label="세탁소" aria-pressed="false">세탁소 <span class="cnt">2</span></button>
+        <button type="button" class="fg-tab" data-filter="carwash" data-label="세차장" aria-pressed="false">세차장 <span class="cnt">5</span></button>
+        <button type="button" class="fg-tab" data-filter="apts" data-label="아파트·주택 관리사무소" aria-pressed="false">아파트·주택 관리사무소 <span class="cnt">15</span></button>
+      </div>
+      <div class="living-search">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr-only" for="livingSearch">생활 가이드 검색</label>
+        <input id="livingSearch" type="search" placeholder="이비인후과, 관리사무소, 라온, 마트 검색" autocomplete="off" enterkeyhint="search">
+        <button class="search-clear" id="livingClear" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+    </div>
+
+    <p class="living-meta" id="livingMeta" aria-live="polite">전체 <strong>56곳</strong></p>
+
+    <div class="living-grid" id="livingGrid">
+    <article class="lvcard" data-cat="schools" data-status="정상" data-search="nlcs jeju 국제학교 제주특별자치도 서귀포시 대정읍 글로벌에듀로 145번길 33 공식 홈페이지 대표전화 064-793-8000, 입학처 064-793-8004. 정부 외국교육기관 종합안내·제주국제학교 정보공시에는 064-793-8001로 적혀 있으나 공식 홈페이지 기준은 8000. 064-793-8000 입학처 064-793-8004">
+      <div class="lv-head">
+        <h3 class="lv-name">NLCS Jeju</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 글로벌에듀로 145번길 33</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647938000" aria-label="NLCS Jeju 전화 걸기 064-793-8000"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-793-8000</a>
+        <a class="lv-tel lv-tel-alt" href="tel:0647938004" aria-label="입학처 064-793-8004 전화 걸기">입학처 064-793-8004</a>
+        <a class="lv-site" href="https://www.nlcsjeju.co.kr/" target="_blank" rel="noopener" aria-label="NLCS Jeju 공식 사이트 (새 창)">공식 사이트 ↗</a>
+      </div>
+      <p class="lv-note">공식 홈페이지 대표전화 064-793-8000, 입학처 064-793-8004. 정부 외국교육기관 종합안내·제주국제학교 정보공시에는 064-793-8001로 적혀 있으나 공식 홈페이지 기준은 8000.</p>
+    </article>
+    <article class="lvcard" data-cat="schools" data-status="정상" data-search="bha (브랭섬홀 아시아) 국제학교 제주특별자치도 서귀포시 대정읍 글로벌에듀로 234 대표·입학사무처 064-902-5000(제주도교육청 정보공시·jdc·공식 홈페이지). 구글 지도에는 064-902-5077(다른 부서)으로 표시. 064-902-5000">
+      <div class="lv-head">
+        <h3 class="lv-name">BHA (브랭섬홀 아시아)</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 글로벌에듀로 234</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0649025000" aria-label="BHA (브랭섬홀 아시아) 전화 걸기 064-902-5000"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-902-5000</a>
+        <a class="lv-site" href="https://www.branksome.asia/" target="_blank" rel="noopener" aria-label="BHA (브랭섬홀 아시아) 공식 사이트 (새 창)">공식 사이트 ↗</a>
+      </div>
+      <p class="lv-note">대표·입학사무처 064-902-5000(제주도교육청 정보공시·JDC·공식 홈페이지). 구글 지도에는 064-902-5077(다른 부서)으로 표시.</p>
+    </article>
+    <article class="lvcard" data-cat="schools" data-status="정상" data-search="kis (한국국제학교 제주) 국제학교 제주특별자치도 서귀포시 대정읍 글로벌에듀로260번길 34 (초·중학교), 글로벌에듀로260번길 8 (고등학교) 대표번호 064-741-0509 하나로 부서별 내선 연결(입학처 내선 1 등). 064-741-0509">
+      <div class="lv-head">
+        <h3 class="lv-name">KIS (한국국제학교 제주)</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 글로벌에듀로260번길 34 (초·중학교), 글로벌에듀로260번길 8 (고등학교)</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647410509" aria-label="KIS (한국국제학교 제주) 전화 걸기 064-741-0509"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-741-0509</a>
+        <a class="lv-site" href="https://kis.ac/" target="_blank" rel="noopener" aria-label="KIS (한국국제학교 제주) 공식 사이트 (새 창)">공식 사이트 ↗</a>
+      </div>
+      <p class="lv-note">대표번호 064-741-0509 하나로 부서별 내선 연결(입학처 내선 1 등).</p>
+    </article>
+    <article class="lvcard" data-cat="schools" data-status="정상" data-search="sja jeju (세인트존스베리아카데미 제주) 국제학교 제주특별자치도 서귀포시 대정읍 글로벌에듀로 304번길 10 공식 홈페이지 대표 064-801-1200·1201. 064-801-1200 대표(2) 064-801-1201">
+      <div class="lv-head">
+        <h3 class="lv-name">SJA Jeju (세인트존스베리아카데미 제주)</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 글로벌에듀로 304번길 10</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0648011200" aria-label="SJA Jeju (세인트존스베리아카데미 제주) 전화 걸기 064-801-1200"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-801-1200</a>
+        <a class="lv-tel lv-tel-alt" href="tel:0648011201" aria-label="대표(2) 064-801-1201 전화 걸기">대표(2) 064-801-1201</a>
+        <a class="lv-site" href="https://www.sjajeju.kr/" target="_blank" rel="noopener" aria-label="SJA Jeju (세인트존스베리아카데미 제주) 공식 사이트 (새 창)">공식 사이트 ↗</a>
+      </div>
+      <p class="lv-note">공식 홈페이지 대표 064-801-1200·1201.</p>
+    </article>
+    <article class="lvcard" data-cat="schools" data-status="정상" data-search="fsaa (풀턴 사이언스 아카데미 애서튼) 국제학교 제주특별자치도 서귀포시 대정읍 구억리 (제주영어교육도시 h-13·h-14, sja jeju 옆 부지) 2028년 8월 개교 예정(2026-04-28 착공). 아직 도로명주소가 없음. 입학처 02-6274-1007, 공식 블로그에는 제주 번호 064-901-2288도 병기. 02-6274-1007 제주 번호(공식 블로그) 064-901-2288">
+      <div class="lv-head">
+        <h3 class="lv-name">FSAA (풀턴 사이언스 아카데미 애서튼)</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 구억리 (제주영어교육도시 H-13·H-14, SJA Jeju 옆 부지)</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0262741007" aria-label="FSAA (풀턴 사이언스 아카데미 애서튼) 전화 걸기 02-6274-1007"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>02-6274-1007</a>
+        <a class="lv-tel lv-tel-alt" href="tel:0649012288" aria-label="제주 번호(공식 블로그) 064-901-2288 전화 걸기">제주 번호(공식 블로그) 064-901-2288</a>
+        <a class="lv-site" href="https://fsaatherton.org/" target="_blank" rel="noopener" aria-label="FSAA (풀턴 사이언스 아카데미 애서튼) 공식 사이트 (새 창)">공식 사이트 ↗</a>
+      </div>
+      <p class="lv-note">2028년 8월 개교 예정(2026-04-28 착공). 아직 도로명주소가 없음. 입학처 02-6274-1007, 공식 블로그에는 제주 번호 064-901-2288도 병기.</p>
+    </article>
+    <article class="lvcard" data-cat="hospitals" data-status="정상" data-search="이스톤의원 병원·의원 제주특별자치도 서귀포시 대정읍 에듀시티로 102, 한신더휴 단지 내 상가 2층 (202~205호) 월·화·목·금 08:30~18:00 / 수 08:30~12:30 / 토 08:30~13:00 / 일 휴진 (점심 13:00~14:00) 가정의학과(내과·소아청소년과·피부과 진료). 피부·뷰티 클리닉 064-792-3536. 064-792-3537 피부·뷰티 클리닉 064-792-3536">
+      <div class="lv-head">
+        <h3 class="lv-name">이스톤의원</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로 102, 한신더휴 단지 내 상가 2층 (202~205호)</p>
+      <p class="lv-hours"><b>운영시간</b>월·화·목·금 08:30~18:00 / 수 08:30~12:30 / 토 08:30~13:00 / 일 휴진 (점심 13:00~14:00)</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647923537" aria-label="이스톤의원 전화 걸기 064-792-3537"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-792-3537</a>
+        <a class="lv-tel lv-tel-alt" href="tel:0647923536" aria-label="피부·뷰티 클리닉 064-792-3536 전화 걸기">피부·뷰티 클리닉 064-792-3536</a>
+        <a class="lv-site" href="https://estoncare.com/" target="_blank" rel="noopener" aria-label="이스톤의원 공식 사이트 (새 창)">공식 사이트 ↗</a>
+      </div>
+      <p class="lv-note">가정의학과(내과·소아청소년과·피부과 진료). 피부·뷰티 클리닉 064-792-3536.</p>
+    </article>
+    <article class="lvcard" data-cat="hospitals" data-status="정상" data-search="연세푸른숲이비인후과의원 병원·의원 제주특별자치도 서귀포시 대정읍 에듀시티로239번길 12 월~금 08:30~18:30(점심 12:30~14:00) / 토 08:30~12:30 / 일 휴진 진료과목 이비인후과·소아청소년과·내과(이비인후과 전문의 1명). 2024-04-19 개설. 064-792-2204">
+      <div class="lv-head">
+        <h3 class="lv-name">연세푸른숲이비인후과의원</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로239번길 12</p>
+      <p class="lv-hours"><b>운영시간</b>월~금 08:30~18:30(점심 12:30~14:00) / 토 08:30~12:30 / 일 휴진</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647922204" aria-label="연세푸른숲이비인후과의원 전화 걸기 064-792-2204"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-792-2204</a>
+      </div>
+      <p class="lv-note">진료과목 이비인후과·소아청소년과·내과(이비인후과 전문의 1명). 2024-04-19 개설.</p>
+    </article>
+    <article class="lvcard" data-cat="hospitals" data-status="정상" data-search="엔젤산부인과의원 병원·의원 제주특별자치도 서귀포시 대정읍 에듀시티로239번길 12, 2층 월~금 09:30~18:00 / 토 09:30~13:00 / 일 휴진 산부인과(산부인과 전문의 1명, 2008년 9월 개원, 병상 5개). 064-756-7575">
+      <div class="lv-head">
+        <h3 class="lv-name">엔젤산부인과의원</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로239번길 12, 2층</p>
+      <p class="lv-hours"><b>운영시간</b>월~금 09:30~18:00 / 토 09:30~13:00 / 일 휴진</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647567575" aria-label="엔젤산부인과의원 전화 걸기 064-756-7575"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-756-7575</a>
+      </div>
+      <p class="lv-note">산부인과(산부인과 전문의 1명, 2008년 9월 개원, 병상 5개).</p>
+    </article>
+    <article class="lvcard" data-cat="hospitals" data-status="정상" data-search="제라진치과의원 병원·의원 제주특별자치도 서귀포시 대정읍 글로벌에듀로 396, 2층(1동) 월 09:30~20:00 / 화·목·금 09:30~18:00 / 수 휴진 / 토 09:30~14:00 / 일 휴진 치과의원(2021년 개원, 콘빔ct). 064-792-1255">
+      <div class="lv-head">
+        <h3 class="lv-name">제라진치과의원</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 글로벌에듀로 396, 2층(1동)</p>
+      <p class="lv-hours"><b>운영시간</b>월 09:30~20:00 / 화·목·금 09:30~18:00 / 수 휴진 / 토 09:30~14:00 / 일 휴진</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647921255" aria-label="제라진치과의원 전화 걸기 064-792-1255"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-792-1255</a>
+      </div>
+      <p class="lv-note">치과의원(2021년 개원, 콘빔CT).</p>
+    </article>
+    <article class="lvcard" data-cat="hospitals" data-status="정상" data-search="더치과의원 병원·의원 제주특별자치도 서귀포시 대정읍 에듀시티로 148, 삼정 g.edu 근린생활시설동 304·305호 월·수·금 09:00~18:30 / 화 09:00~20:00 / 목·일 휴진 / 토 09:00~14:00(매월 1·3주 토요일 진료) 치과의원(2017년 12월 개설, 콘빔ct). 064-792-2874">
+      <div class="lv-head">
+        <h3 class="lv-name">더치과의원</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로 148, 삼정 G.edu 근린생활시설동 304·305호</p>
+      <p class="lv-hours"><b>운영시간</b>월·수·금 09:00~18:30 / 화 09:00~20:00 / 목·일 휴진 / 토 09:00~14:00(매월 1·3주 토요일 진료)</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647922874" aria-label="더치과의원 전화 걸기 064-792-2874"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-792-2874</a>
+      </div>
+      <p class="lv-note">치과의원(2017년 12월 개설, 콘빔CT).</p>
+    </article>
+    <article class="lvcard" data-cat="hospitals" data-status="정상" data-search="카멜리아의원 병원·의원 제주특별자치도 서귀포시 대정읍 영어도시로 60 월·수 09:00~17:00 / 화·금 09:00~18:00 / 목 09:00~13:00 / 토·일 휴진(지도 기준) 피부과 의원(2017년 10월 개원). 064-794-2047">
+      <div class="lv-head">
+        <h3 class="lv-name">카멜리아의원</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 영어도시로 60</p>
+      <p class="lv-hours"><b>운영시간</b>월·수 09:00~17:00 / 화·금 09:00~18:00 / 목 09:00~13:00 / 토·일 휴진(지도 기준)</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647942047" aria-label="카멜리아의원 전화 걸기 064-794-2047"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-794-2047</a>
+      </div>
+      <p class="lv-note">피부과 의원(2017년 10월 개원).</p>
+    </article>
+    <article class="lvcard" data-cat="hospitals" data-status="정상" data-search="아산수의원 병원·의원 제주특별자치도 서귀포시 대정읍 에듀시티로239번길 16, 201호(2층) 월~목 09:00~18:00 / 금 09:00~13:00 / 토·일 휴진 피부과(2022-03-17 개설). 064-792-1008">
+      <div class="lv-head">
+        <h3 class="lv-name">아산수의원</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로239번길 16, 201호(2층)</p>
+      <p class="lv-hours"><b>운영시간</b>월~목 09:00~18:00 / 금 09:00~13:00 / 토·일 휴진</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647921008" aria-label="아산수의원 전화 걸기 064-792-1008"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-792-1008</a>
+      </div>
+      <p class="lv-note">피부과(2022-03-17 개설).</p>
+    </article>
+    <article class="lvcard" data-cat="hospitals" data-status="정상" data-search="아산본정형외과의원 병원·의원 제주특별자치도 서귀포시 대정읍 중산간서로 2274, c동 2층 월·화·목·금 09:00~18:30 / 수·토 09:00~13:00 / 일 휴진 정형외과·신경외과·마취통증의학과(2020-08-26 개설, 무료 주차 15대). 064-758-7582">
+      <div class="lv-head">
+        <h3 class="lv-name">아산본정형외과의원</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 중산간서로 2274, C동 2층</p>
+      <p class="lv-hours"><b>운영시간</b>월·화·목·금 09:00~18:30 / 수·토 09:00~13:00 / 일 휴진</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647587582" aria-label="아산본정형외과의원 전화 걸기 064-758-7582"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-758-7582</a>
+      </div>
+      <p class="lv-note">정형외과·신경외과·마취통증의학과(2020-08-26 개설, 무료 주차 15대).</p>
+    </article>
+    <article class="lvcard" data-cat="hospitals" data-status="정상" data-search="센트럴스타의원 병원·의원 제주특별자치도 서귀포시 대정읍 영어도시로 44, 1~3층 월~금 08:30~19:00 / 토 08:30~12:30 / 일 휴진(지도 기준) 의원(응급의학과 전문의 1명, 2024-01-05 개원, 초음파·골밀도 장비, 물리치료실 5병상). 064-792-1155">
+      <div class="lv-head">
+        <h3 class="lv-name">센트럴스타의원</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 영어도시로 44, 1~3층</p>
+      <p class="lv-hours"><b>운영시간</b>월~금 08:30~19:00 / 토 08:30~12:30 / 일 휴진(지도 기준)</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647921155" aria-label="센트럴스타의원 전화 걸기 064-792-1155"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-792-1155</a>
+      </div>
+      <p class="lv-note">의원(응급의학과 전문의 1명, 2024-01-05 개원, 초음파·골밀도 장비, 물리치료실 5병상).</p>
+    </article>
+    <article class="lvcard" data-cat="hospitals" data-status="정상" data-search="마리치과의원 병원·의원 제주특별자치도 서귀포시 대정읍 중산간서로 2263, 1층 월~금 10:00~18:00 / 토·일 휴진 치과의원(2026-04-22 개설, 치과의사 1명, 콘빔ct; 심평원 2026년 12월 신고 기준). 064-794-1522">
+      <div class="lv-head">
+        <h3 class="lv-name">마리치과의원</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 중산간서로 2263, 1층</p>
+      <p class="lv-hours"><b>운영시간</b>월~금 10:00~18:00 / 토·일 휴진</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647941522" aria-label="마리치과의원 전화 걸기 064-794-1522"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-794-1522</a>
+      </div>
+      <p class="lv-note">치과의원(2026-04-22 개설, 치과의사 1명, 콘빔CT; 심평원 2026년 12월 신고 기준).</p>
+    </article>
+    <article class="lvcard" data-cat="pharmacies" data-status="정상" data-search="신통약국 약국 제주특별자치도 서귀포시 대정읍 중산간서로 2276, b동 101호 월·화·목·금 09:00~18:30 / 수·토 09:00~13:00 / 일 휴무 2022-02-18 개업(인허가 정상, 2026-12-08 기준). 064-794-7580">
+      <div class="lv-head">
+        <h3 class="lv-name">신통약국</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 중산간서로 2276, B동 101호</p>
+      <p class="lv-hours"><b>운영시간</b>월·화·목·금 09:00~18:30 / 수·토 09:00~13:00 / 일 휴무</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647947580" aria-label="신통약국 전화 걸기 064-794-7580"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-794-7580</a>
+      </div>
+      <p class="lv-note">2022-02-18 개업(인허가 정상, 2026-12-08 기준).</p>
+    </article>
+    <article class="lvcard" data-cat="pharmacies" data-status="정상" data-search="프라임약국 약국 제주특별자치도 서귀포시 대정읍 에듀시티로 102, 104·105호(한신더휴 상가) 평일 08:30~23:00(공공심야 20:00~23:00) / 토 08:30~14:00 / 일 20:00~23:00 (약국 안내 기준) 2017-12-04 개설. 2026년 4월 제주 공공심야약국으로 추가 지정(읍·면 지역 20:00~23:00). 카카오톡 채널에는 &#x27;임시휴업&#x27; 표시가 있으나 2026-12 심평원·e-gen, 서귀포시 공공심야약국 자료에는 영업 중으로 등재. 064-794-9997">
+      <div class="lv-head">
+        <h3 class="lv-name">프라임약국</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로 102, 104·105호(한신더휴 상가)</p>
+      <p class="lv-hours"><b>운영시간</b>평일 08:30~23:00(공공심야 20:00~23:00) / 토 08:30~14:00 / 일 20:00~23:00 (약국 안내 기준)</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647949997" aria-label="프라임약국 전화 걸기 064-794-9997"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-794-9997</a>
+      </div>
+      <p class="lv-note">2017-12-04 개설. 2026년 4월 제주 공공심야약국으로 추가 지정(읍·면 지역 20:00~23:00). 카카오톡 채널에는 &#x27;임시휴업&#x27; 표시가 있으나 2026-12 심평원·E-Gen, 서귀포시 공공심야약국 자료에는 영업 중으로 등재.</p>
+    </article>
+    <article class="lvcard" data-cat="pharmacies" data-status="정상" data-search="노란문약국 약국 제주특별자치도 서귀포시 대정읍 에듀시티로239번길 12, 1층 월~금 08:30~19:00 / 토 08:30~13:00 / 일 14:00~18:30(지도 기준) 2024년 4월 개업. 064-792-1103">
+      <div class="lv-head">
+        <h3 class="lv-name">노란문약국</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로239번길 12, 1층</p>
+      <p class="lv-hours"><b>운영시간</b>월~금 08:30~19:00 / 토 08:30~13:00 / 일 14:00~18:30(지도 기준)</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647921103" aria-label="노란문약국 전화 걸기 064-792-1103"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-792-1103</a>
+      </div>
+      <p class="lv-note">2024년 4월 개업.</p>
+    </article>
+    <article class="lvcard" data-cat="pharmacies" data-status="변경" data-search="참약사바른약국 약국 제주특별자치도 서귀포시 대정읍 영어도시로 44, 1층 평일 08:30~19:20 / 토 08:30~14:00 / 일 휴무 원문 &#x27;바른약국 064-805-9158&#x27; → 현재 명칭 &#x27;참약사바른약국&#x27;, 전화 064-805-9159(심평원). 2024-01-22 개설. 동물약국 등록. 064-805-9159">
+      <div class="lv-head">
+        <h3 class="lv-name">참약사바른약국</h3>
+        <span class="lv-badge lv-badge-changed">변경 반영</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 영어도시로 44, 1층</p>
+      <p class="lv-hours"><b>운영시간</b>평일 08:30~19:20 / 토 08:30~14:00 / 일 휴무</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0648059159" aria-label="참약사바른약국 전화 걸기 064-805-9159"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-805-9159</a>
+      </div>
+      <p class="lv-note">원문 &#x27;바른약국 064-805-9158&#x27; → 현재 명칭 &#x27;참약사바른약국&#x27;, 전화 064-805-9159(심평원). 2024-01-22 개설. 동물약국 등록.</p>
+    </article>
+    <article class="lvcard" data-cat="gov" data-status="정상" data-search="제주120 만덕콜센터 행정기관 제주특별자치도 제주시 문연로 6 (제주도청) 제주 지역에서는 국번 없이 120. 연중무휴 07:00~22:00, 22시 이후·공휴일은 당직실 064-710-2222. 외국어 상담(영어·중국어·일본어) 09:00~18:00. 064-120 당직실(22시 이후) 064-710-2222">
+      <div class="lv-head">
+        <h3 class="lv-name">제주120 만덕콜센터</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 제주시 문연로 6 (제주도청)</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:064120" aria-label="제주120 만덕콜센터 전화 걸기 064-120"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-120</a>
+        <a class="lv-tel lv-tel-alt" href="tel:0647102222" aria-label="당직실(22시 이후) 064-710-2222 전화 걸기">당직실(22시 이후) 064-710-2222</a>
+      </div>
+      <p class="lv-note">제주 지역에서는 국번 없이 120. 연중무휴 07:00~22:00, 22시 이후·공휴일은 당직실 064-710-2222. 외국어 상담(영어·중국어·일본어) 09:00~18:00.</p>
+    </article>
+    <article class="lvcard" data-cat="gov" data-status="변경" data-search="제주영어교육도시사무소 행정기관 제주특별자치도 서귀포시 대정읍 에듀시티로 86 원문 064-710-3432는 공식 안내에서 확인되지 않음. 공유누리(제주도) 안내 기준 064-710-3434(주간)·064-710-3437(평일 야간·토요일). 구글 지도에는 064-710-3431로 표시. 2~3층 gec 커뮤니티 스페이스는 월 09:00~18:00, 화~금 09:00~21:00, 토 10:00~17:00 개방(일·공휴일 휴관). 064-710-3434 평일 야간·토요일 064-710-3437">
+      <div class="lv-head">
+        <h3 class="lv-name">제주영어교육도시사무소</h3>
+        <span class="lv-badge lv-badge-changed">변경 반영</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로 86</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647103434" aria-label="제주영어교육도시사무소 전화 걸기 064-710-3434"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-710-3434</a>
+        <a class="lv-tel lv-tel-alt" href="tel:0647103437" aria-label="평일 야간·토요일 064-710-3437 전화 걸기">평일 야간·토요일 064-710-3437</a>
+      </div>
+      <p class="lv-note">원문 064-710-3432는 공식 안내에서 확인되지 않음. 공유누리(제주도) 안내 기준 064-710-3434(주간)·064-710-3437(평일 야간·토요일). 구글 지도에는 064-710-3431로 표시. 2~3층 GEC 커뮤니티 스페이스는 월 09:00~18:00, 화~금 09:00~21:00, 토 10:00~17:00 개방(일·공휴일 휴관).</p>
+    </article>
+    <article class="lvcard" data-cat="gov" data-status="미확인" data-search="대정읍 이동민원실 행정기관 제주특별자치도 서귀포시 대정읍 에듀시티로 86 (영어교육도시사무소 내) 원문 064-760-4022는 송악산(대정읍 관광) 안내 번호로 검색됨. 2022년 안내에는 064-710-3436(대정읍 출장사무소)으로 기재. 평일 주간 운영. 입구 무인민원발급기가 24시간 운영으로 등록(주민등록등본·가족관계증명서 등, 등기사항증명서는 발급 불가). 방문 전 제주120 또는 대정읍사무소(064-760-4011)로 확인 필요.">
+      <div class="lv-head">
+        <h3 class="lv-name">대정읍 이동민원실</h3>
+        <span class="lv-badge lv-badge-unv">확인 필요</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로 86 (영어교육도시사무소 내)</p>
+      <div class="lv-unv"><strong>번호 확인 필요</strong>공개 자료에서 확인되지 않은 번호라 전화 버튼을 넣지 않았습니다. 아래 안내를 참고해 주세요.</div>
+      <p class="lv-note">원문 064-760-4022는 송악산(대정읍 관광) 안내 번호로 검색됨. 2022년 안내에는 064-710-3436(대정읍 출장사무소)으로 기재. 평일 주간 운영. 입구 무인민원발급기가 24시간 운영으로 등록(주민등록등본·가족관계증명서 등, 등기사항증명서는 발급 불가). 방문 전 제주120 또는 대정읍사무소(064-760-4011)로 확인 필요.</p>
+    </article>
+    <article class="lvcard" data-cat="gov" data-status="변경" data-search="대정파출소 행정기관 제주특별자치도 서귀포시 대정읍 상모로 310 원문 064-792-2622 → 서귀포경찰서 공식 064-794-2622. 영어교육도시 치안센터 064-710-3438(09:00~17:30). 긴급 112. 064-794-2622 영어교육도시 치안센터 064-710-3438">
+      <div class="lv-head">
+        <h3 class="lv-name">대정파출소</h3>
+        <span class="lv-badge lv-badge-changed">변경 반영</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 상모로 310</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647942622" aria-label="대정파출소 전화 걸기 064-794-2622"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-794-2622</a>
+        <a class="lv-tel lv-tel-alt" href="tel:0647103438" aria-label="영어교육도시 치안센터 064-710-3438 전화 걸기">영어교육도시 치안센터 064-710-3438</a>
+      </div>
+      <p class="lv-note">원문 064-792-2622 → 서귀포경찰서 공식 064-794-2622. 영어교육도시 치안센터 064-710-3438(09:00~17:30). 긴급 112.</p>
+    </article>
+    <article class="lvcard" data-cat="gov" data-status="변경" data-search="대정읍사무소 행정기관 제주특별자치도 서귀포시 대정읍 하모중앙로 20 월~금 09:00~18:00 / 토·일 휴무 대표전화 064-760-4011(행정안전부 읍면동 하부행정기관 현황 2025-12-31, 2026년 공공시설 자료 동일). 원문 064-760-0501은 다른 부서·구자료 번호로 확인됨. 064-760-4011">
+      <div class="lv-head">
+        <h3 class="lv-name">대정읍사무소</h3>
+        <span class="lv-badge lv-badge-changed">변경 반영</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 하모중앙로 20</p>
+      <p class="lv-hours"><b>운영시간</b>월~금 09:00~18:00 / 토·일 휴무</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647604011" aria-label="대정읍사무소 전화 걸기 064-760-4011"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-760-4011</a>
+      </div>
+      <p class="lv-note">대표전화 064-760-4011(행정안전부 읍면동 하부행정기관 현황 2025-12-31, 2026년 공공시설 자료 동일). 원문 064-760-0501은 다른 부서·구자료 번호로 확인됨.</p>
+    </article>
+    <article class="lvcard" data-cat="gov" data-status="미확인" data-search="대정읍 건설팀 행정기관 제주특별자치도 서귀포시 대정읍 하모중앙로 20 원문 번호를 공식 자료에서 확인하지 못함. 대정읍사무소 대표 064-760-4011로 연결 문의. 064-760-4094">
+      <div class="lv-head">
+        <h3 class="lv-name">대정읍 건설팀</h3>
+        <span class="lv-badge lv-badge-unv">확인 필요</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 하모중앙로 20</p>
+      <div class="lv-unv"><strong>번호 확인 필요</strong>공개 자료에서 확인되지 않은 번호라 전화 버튼을 넣지 않았습니다. 아래 안내를 참고해 주세요.</div>
+      <p class="lv-note">원문 번호를 공식 자료에서 확인하지 못함. 대정읍사무소 대표 064-760-4011로 연결 문의.</p>
+    </article>
+    <article class="lvcard" data-cat="gov" data-status="미확인" data-search="대정읍 대형폐기물 행정기관 제주특별자치도 서귀포시 대정읍 하모중앙로 20 원문 번호를 공식 자료에서 확인하지 못함. 서귀포시청 생활환경과 064-760-3505(공식 안내), 인터넷 배출신청 가능. 064-760-4063 서귀포시청 생활환경과 064-760-3505">
+      <div class="lv-head">
+        <h3 class="lv-name">대정읍 대형폐기물</h3>
+        <span class="lv-badge lv-badge-unv">확인 필요</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 하모중앙로 20</p>
+      <div class="lv-unv"><strong>번호 확인 필요</strong>공개 자료에서 확인되지 않은 번호라 전화 버튼을 넣지 않았습니다. 아래 안내를 참고해 주세요.</div>
+      <p class="lv-altlabel">대신 문의할 곳</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647603505" aria-label="서귀포시청 생활환경과 064-760-3505 전화 걸기"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>서귀포시청 생활환경과 064-760-3505</a>
+      </div>
+      <p class="lv-note">원문 번호를 공식 자료에서 확인하지 못함. 서귀포시청 생활환경과 064-760-3505(공식 안내), 인터넷 배출신청 가능.</p>
+    </article>
+    <article class="lvcard" data-cat="gov" data-status="정상" data-search="안성우체국 (서귀포안성우체국) 행정기관 제주특별자치도 서귀포시 대정읍 추사로12번길 28 월~금 09:00~18:00(점심 12:30~13:30), 토·일 휴무. 064-794-5005">
+      <div class="lv-head">
+        <h3 class="lv-name">안성우체국 (서귀포안성우체국)</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 추사로12번길 28</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647945005" aria-label="안성우체국 (서귀포안성우체국) 전화 걸기 064-794-5005"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-794-5005</a>
+      </div>
+      <p class="lv-note">월~금 09:00~18:00(점심 12:30~13:30), 토·일 휴무.</p>
+    </article>
+    <article class="lvcard" data-cat="gov" data-status="정상" data-search="모슬포우체국 행정기관 제주특별자치도 서귀포시 대정읍 상모로 316 월~금 09:00~18:00, 토·일 휴무. 064-794-2001">
+      <div class="lv-head">
+        <h3 class="lv-name">모슬포우체국</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 상모로 316</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647942001" aria-label="모슬포우체국 전화 걸기 064-794-2001"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-794-2001</a>
+      </div>
+      <p class="lv-note">월~금 09:00~18:00, 토·일 휴무.</p>
+    </article>
+    <article class="lvcard" data-cat="gov" data-status="변경" data-search="한경면사무소 행정기관 제주특별자치도 제주시 한경면 두신로 84 제주특별자치도 제주시 한경면 신창리 247 원문 주소 &#x27;신창리 238&#x27;은 구 지번. 도로명주소는 두신로 84, 지번은 신창리 247. 전화는 동일. 064-728-1525">
+      <div class="lv-head">
+        <h3 class="lv-name">한경면사무소</h3>
+        <span class="lv-badge lv-badge-changed">변경 반영</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 제주시 한경면 두신로 84<small>참고 주소: 제주특별자치도 제주시 한경면 신창리 247</small></p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647281525" aria-label="한경면사무소 전화 걸기 064-728-1525"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-728-1525</a>
+      </div>
+      <p class="lv-note">원문 주소 &#x27;신창리 238&#x27;은 구 지번. 도로명주소는 두신로 84, 지번은 신창리 247. 전화는 동일.</p>
+    </article>
+    <article class="lvcard" data-cat="gov" data-status="정상" data-search="안덕면사무소 행정기관 제주특별자치도 서귀포시 안덕면 화순서서로 74 행정복지센터 대표전화 064-760-0504. 064-760-0504">
+      <div class="lv-head">
+        <h3 class="lv-name">안덕면사무소</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 안덕면 화순서서로 74</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647600504" aria-label="안덕면사무소 전화 걸기 064-760-0504"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-760-0504</a>
+      </div>
+      <p class="lv-note">행정복지센터 대표전화 064-760-0504.</p>
+    </article>
+    <article class="lvcard" data-cat="marts" data-status="변경" data-search="에듀시티마트 마트 제주특별자치도 서귀포시 대정읍 글로벌에듀로 396 매일 08:30~22:00(구글 지도 기준) 원문 0507-1406-2701(안심번호) → 매장 전화 064-745-2700(114·지도·국세청 사업자 정보 일치). 064-745-2700">
+      <div class="lv-head">
+        <h3 class="lv-name">에듀시티마트</h3>
+        <span class="lv-badge lv-badge-changed">변경 반영</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 글로벌에듀로 396</p>
+      <p class="lv-hours"><b>운영시간</b>매일 08:30~22:00(구글 지도 기준)</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647452700" aria-label="에듀시티마트 전화 걸기 064-745-2700"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-745-2700</a>
+      </div>
+      <p class="lv-note">원문 0507-1406-2701(안심번호) → 매장 전화 064-745-2700(114·지도·국세청 사업자 정보 일치).</p>
+    </article>
+    <article class="lvcard" data-cat="marts" data-status="정상" data-search="초록마을 제주영어교육도시점 마트 제주특별자치도 서귀포시 대정읍 영어도시로 61 월~토 08:00~20:00 / 일 10:00~20:00(구글 지도 기준) 구글 지도 주소가 &#x27;신화역사로 61&#x27;로 나오나 도로명주소·인허가·매장 안내는 영어도시로 61. 064-792-6249">
+      <div class="lv-head">
+        <h3 class="lv-name">초록마을 제주영어교육도시점</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 영어도시로 61</p>
+      <p class="lv-hours"><b>운영시간</b>월~토 08:00~20:00 / 일 10:00~20:00(구글 지도 기준)</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647926249" aria-label="초록마을 제주영어교육도시점 전화 걸기 064-792-6249"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-792-6249</a>
+      </div>
+      <p class="lv-note">구글 지도 주소가 &#x27;신화역사로 61&#x27;로 나오나 도로명주소·인허가·매장 안내는 영어도시로 61.</p>
+    </article>
+    <article class="lvcard" data-cat="marts" data-status="변경" data-search="하나로마트 안덕농협본점 마트 제주특별자치도 서귀포시 안덕면 화순로 122 매일 08:00~21:00 원문 0507-1417-0940 → 매장 대표 064-794-0925(지도). 064-794-0925">
+      <div class="lv-head">
+        <h3 class="lv-name">하나로마트 안덕농협본점</h3>
+        <span class="lv-badge lv-badge-changed">변경 반영</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 안덕면 화순로 122</p>
+      <p class="lv-hours"><b>운영시간</b>매일 08:00~21:00</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647940925" aria-label="하나로마트 안덕농협본점 전화 걸기 064-794-0925"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-794-0925</a>
+      </div>
+      <p class="lv-note">원문 0507-1417-0940 → 매장 대표 064-794-0925(지도).</p>
+    </article>
+    <article class="lvcard" data-cat="marts" data-status="정상" data-search="하나로마트 대정농협 마트 제주특별자치도 서귀포시 대정읍 일주서로 2460, 지하 1층 매일 08:30~21:30 대정농협 본점 건물 지하 1층(대정농협 공식 안내와 일치). 064-794-8507">
+      <div class="lv-head">
+        <h3 class="lv-name">하나로마트 대정농협</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 일주서로 2460, 지하 1층</p>
+      <p class="lv-hours"><b>운영시간</b>매일 08:30~21:30</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647948507" aria-label="하나로마트 대정농협 전화 걸기 064-794-8507"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-794-8507</a>
+      </div>
+      <p class="lv-note">대정농협 본점 건물 지하 1층(대정농협 공식 안내와 일치).</p>
+    </article>
+    <article class="lvcard" data-cat="laundry" data-status="변경" data-search="크린토피아 제주대정영어도시점 세탁소 제주특별자치도 서귀포시 대정읍 에듀시티로50번길 6 (에듀스타) 제주특별자치도 서귀포시 대정읍 글로벌에듀로 370 이노에듀파크 106호 (원문·카카오맵) 원문 주소(글로벌에듀로 370 이노에듀파크 106호)와 달리 2026년 하반기 상가 정보(소상공인, 2026-09·11)에는 에듀시티로50번길 6으로 등록. 카카오맵에는 두 주소가 모두 표시되며 전화 064-794-4566은 글로벌에듀로 370 쪽에 붙어 있음. 방문 전 전화 확인 필요. 064-794-4566">
+      <div class="lv-head">
+        <h3 class="lv-name">크린토피아 제주대정영어도시점</h3>
+        <span class="lv-badge lv-badge-changed">변경 반영</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로50번길 6 (에듀스타)<small>참고 주소: 제주특별자치도 서귀포시 대정읍 글로벌에듀로 370 이노에듀파크 106호 (원문·카카오맵)</small></p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647944566" aria-label="크린토피아 제주대정영어도시점 전화 걸기 064-794-4566"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-794-4566</a>
+      </div>
+      <p class="lv-note">원문 주소(글로벌에듀로 370 이노에듀파크 106호)와 달리 2026년 하반기 상가 정보(소상공인, 2026-09·11)에는 에듀시티로50번길 6으로 등록. 카카오맵에는 두 주소가 모두 표시되며 전화 064-794-4566은 글로벌에듀로 370 쪽에 붙어 있음. 방문 전 전화 확인 필요.</p>
+    </article>
+    <article class="lvcard" data-cat="laundry" data-status="정상" data-search="영어마을세탁소 세탁소 제주특별자치도 서귀포시 대정읍 글로벌에듀로 370 (이노에듀파크, 1층) 카카오맵·상가정보에 이노에듀파크 1층으로 등재. 구글 지도 전화 064-792-1962 일치. 064-792-1962">
+      <div class="lv-head">
+        <h3 class="lv-name">영어마을세탁소</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 글로벌에듀로 370 (이노에듀파크, 1층)</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647921962" aria-label="영어마을세탁소 전화 걸기 064-792-1962"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-792-1962</a>
+      </div>
+      <p class="lv-note">카카오맵·상가정보에 이노에듀파크 1층으로 등재. 구글 지도 전화 064-792-1962 일치.</p>
+    </article>
+    <article class="lvcard" data-cat="carwash" data-status="정상" data-search="제로원 (zero 1) 세차장 제주특별자치도 서귀포시 대정읍 글로벌에듀로 370, 이노에듀파크 152호 카카오맵·구글 지도 영업 중, 전화 일치. 손세차(예약제). 064-792-3258">
+      <div class="lv-head">
+        <h3 class="lv-name">제로원 (Zero 1)</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 글로벌에듀로 370, 이노에듀파크 152호</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647923258" aria-label="제로원 (Zero 1) 전화 걸기 064-792-3258"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-792-3258</a>
+      </div>
+      <p class="lv-note">카카오맵·구글 지도 영업 중, 전화 일치. 손세차(예약제).</p>
+    </article>
+    <article class="lvcard" data-cat="carwash" data-status="미확인" data-search="브로카워시 세차장 제주특별자치도 서귀포시 대정읍 글로벌에듀로 370, 이노에듀파크 143호 위치·상호는 카카오맵·상가정보에서 확인되나 전화번호는 지도에 표시되지 않음. 2023년 안내에는 0507-1420-5737로 기재. 최신 번호 확인 필요. 010-5814-5737">
+      <div class="lv-head">
+        <h3 class="lv-name">브로카워시</h3>
+        <span class="lv-badge lv-badge-unv">확인 필요</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 글로벌에듀로 370, 이노에듀파크 143호</p>
+      <div class="lv-unv"><strong>번호 확인 필요</strong>공개 자료에서 확인되지 않은 번호라 전화 버튼을 넣지 않았습니다. 아래 안내를 참고해 주세요.</div>
+      <p class="lv-note">위치·상호는 카카오맵·상가정보에서 확인되나 전화번호는 지도에 표시되지 않음. 2023년 안내에는 0507-1420-5737로 기재. 최신 번호 확인 필요.</p>
+    </article>
+    <article class="lvcard" data-cat="carwash" data-status="변경" data-search="영어도시스팀세차 세차장 제주특별자치도 서귀포시 대정읍 영어도시로 75, 101호 매일 08:30~18:30(2026-12 지도·포털 기준) 구글 지도 등록번호 064-759-3691. 원문 010-7444-3691도 2023년 안내에 확인됨. 064-759-3691">
+      <div class="lv-head">
+        <h3 class="lv-name">영어도시스팀세차</h3>
+        <span class="lv-badge lv-badge-changed">변경 반영</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 영어도시로 75, 101호</p>
+      <p class="lv-hours"><b>운영시간</b>매일 08:30~18:30(2026-12 지도·포털 기준)</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647593691" aria-label="영어도시스팀세차 전화 걸기 064-759-3691"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-759-3691</a>
+      </div>
+      <p class="lv-note">구글 지도 등록번호 064-759-3691. 원문 010-7444-3691도 2023년 안내에 확인됨.</p>
+    </article>
+    <article class="lvcard" data-cat="carwash" data-status="미확인" data-search="삼백 출장스팀세차 세차장 제주특별자치도 서귀포시 안덕면 서광사수동로 20 (삼백) 원문은 대정읍으로 구분하지 않았으나 주소는 안덕면. 지역화폐 가맹점 정보에 안덕면 서광사수동로 20 &#x27;삼백&#x27;(2026-01) 등재. 전화는 공개 자료에서 확인되지 않음. 010-8359-0300">
+      <div class="lv-head">
+        <h3 class="lv-name">삼백 출장스팀세차</h3>
+        <span class="lv-badge lv-badge-unv">확인 필요</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 안덕면 서광사수동로 20 (삼백)</p>
+      <div class="lv-unv"><strong>번호 확인 필요</strong>공개 자료에서 확인되지 않은 번호라 전화 버튼을 넣지 않았습니다. 아래 안내를 참고해 주세요.</div>
+      <p class="lv-note">원문은 대정읍으로 구분하지 않았으나 주소는 안덕면. 지역화폐 가맹점 정보에 안덕면 서광사수동로 20 &#x27;삼백&#x27;(2026-01) 등재. 전화는 공개 자료에서 확인되지 않음.</p>
+    </article>
+    <article class="lvcard" data-cat="carwash" data-status="미확인" data-search="제주출장세차 세차장 제주특별자치도 서귀포시 안덕면 신화역사로188번길 151 (서광리 산35-22, 아띠하우스) 원문은 대정읍으로 구분하지 않았으나 주소는 안덕면. 상가정보(2026-09)에 &#x27;제주출장세차&#x27; 등재, 전화는 확인되지 않음. 010-3941-4624">
+      <div class="lv-head">
+        <h3 class="lv-name">제주출장세차</h3>
+        <span class="lv-badge lv-badge-unv">확인 필요</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 안덕면 신화역사로188번길 151 (서광리 산35-22, 아띠하우스)</p>
+      <div class="lv-unv"><strong>번호 확인 필요</strong>공개 자료에서 확인되지 않은 번호라 전화 버튼을 넣지 않았습니다. 아래 안내를 참고해 주세요.</div>
+      <p class="lv-note">원문은 대정읍으로 구분하지 않았으나 주소는 안덕면. 상가정보(2026-09)에 &#x27;제주출장세차&#x27; 등재, 전화는 확인되지 않음.</p>
+    </article>
+    <article class="lvcard" data-cat="apts" data-status="정상" data-search="해동그린앤골드 아파트·주택 관리사무소 제주특별자치도 서귀포시 대정읍 에듀시티로 23 k-apt 관리사무소 064-792-8668(팩스 8669). 위탁관리(주식회사 성우서비스). 064-792-8668">
+      <div class="lv-head">
+        <h3 class="lv-name">해동그린앤골드</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로 23</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647928668" aria-label="해동그린앤골드 전화 걸기 064-792-8668"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-792-8668</a>
+      </div>
+      <p class="lv-note">K-apt 관리사무소 064-792-8668(팩스 8669). 위탁관리(주식회사 성우서비스).</p>
+    </article>
+    <article class="lvcard" data-cat="apts" data-status="정상" data-search="캐논스빌리지 1·2단지 아파트·주택 관리사무소 제주특별자치도 서귀포시 대정읍 글로벌에듀로145번길 46 k-apt(캐논스빌리지1단지)·114 안내 064-792-2646. 구글 지도에는 064-792-2466으로 표기. 자치관리. 064-792-2646">
+      <div class="lv-head">
+        <h3 class="lv-name">캐논스빌리지 1·2단지</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 글로벌에듀로145번길 46</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647922646" aria-label="캐논스빌리지 1·2단지 전화 걸기 064-792-2646"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-792-2646</a>
+      </div>
+      <p class="lv-note">K-apt(캐논스빌리지1단지)·114 안내 064-792-2646. 구글 지도에는 064-792-2466으로 표기. 자치관리.</p>
+    </article>
+    <article class="lvcard" data-cat="apts" data-status="정상" data-search="라온프라이빗에듀 아파트·주택 관리사무소 제주특별자치도 서귀포시 대정읍 에듀시티로 74 k-apt 최신 관리사무소 번호 064-792-0063(팩스 0069). 2022년 일부 안내의 0064는 옛 번호. 자치관리. 064-792-0063">
+      <div class="lv-head">
+        <h3 class="lv-name">라온프라이빗에듀</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로 74</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647920063" aria-label="라온프라이빗에듀 전화 걸기 064-792-0063"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-792-0063</a>
+      </div>
+      <p class="lv-note">K-apt 최신 관리사무소 번호 064-792-0063(팩스 0069). 2022년 일부 안내의 0064는 옛 번호. 자치관리.</p>
+    </article>
+    <article class="lvcard" data-cat="apts" data-status="정상" data-search="한신더휴 아파트·주택 관리사무소 제주특별자치도 서귀포시 대정읍 에듀시티로 102 k-apt(제주영어교육도시한신더휴) 관리사무소 064-794-1230(팩스 1231). 위탁관리. 064-794-1230">
+      <div class="lv-head">
+        <h3 class="lv-name">한신더휴</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로 102</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647941230" aria-label="한신더휴 전화 걸기 064-794-1230"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-794-1230</a>
+      </div>
+      <p class="lv-note">K-apt(제주영어교육도시한신더휴) 관리사무소 064-794-1230(팩스 1231). 위탁관리.</p>
+    </article>
+    <article class="lvcard" data-cat="apts" data-status="정상" data-search="삼정지에듀 아파트·주택 관리사무소 제주특별자치도 서귀포시 대정읍 에듀시티로 148 k-apt(삼정g.edu) 관리사무소 064-792-6556(팩스 6557). 위탁관리. 064-792-6556">
+      <div class="lv-head">
+        <h3 class="lv-name">삼정지에듀</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로 148</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647926556" aria-label="삼정지에듀 전화 걸기 064-792-6556"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-792-6556</a>
+      </div>
+      <p class="lv-note">K-apt(삼정G.edu) 관리사무소 064-792-6556(팩스 6557). 위탁관리.</p>
+    </article>
+    <article class="lvcard" data-cat="apts" data-status="정상" data-search="한화꿈에그린 아파트·주택 관리사무소 제주특별자치도 서귀포시 대정읍 에듀시티로204번길 19 k-apt(제주 영어교육도시 꿈에그린) 관리사무소 064-792-2288(팩스 1212). 위탁관리. 064-792-2288">
+      <div class="lv-head">
+        <h3 class="lv-name">한화꿈에그린</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로204번길 19</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647922288" aria-label="한화꿈에그린 전화 걸기 064-792-2288"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-792-2288</a>
+      </div>
+      <p class="lv-note">K-apt(제주 영어교육도시 꿈에그린) 관리사무소 064-792-2288(팩스 1212). 위탁관리.</p>
+    </article>
+    <article class="lvcard" data-cat="apts" data-status="미확인" data-search="아이파크스위트 e동 아파트·주택 관리사무소 제주특별자치도 서귀포시 대정읍 에듀시티로239번길 8 원문은 e·w동을 한 줄로 묶었으나 e동 주소는 에듀시티로239번길 8. 전화 064-794-9081은 2022년 공개 안내에만 있고 k-apt·kb부동산 등 현재 자료에서 확인되지 않음. 064-794-9081">
+      <div class="lv-head">
+        <h3 class="lv-name">아이파크스위트 E동</h3>
+        <span class="lv-badge lv-badge-unv">확인 필요</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로239번길 8</p>
+      <div class="lv-unv"><strong>번호 확인 필요</strong>공개 자료에서 확인되지 않은 번호라 전화 버튼을 넣지 않았습니다. 아래 안내를 참고해 주세요.</div>
+      <p class="lv-note">원문은 E·W동을 한 줄로 묶었으나 E동 주소는 에듀시티로239번길 8. 전화 064-794-9081은 2022년 공개 안내에만 있고 K-apt·KB부동산 등 현재 자료에서 확인되지 않음.</p>
+    </article>
+    <article class="lvcard" data-cat="apts" data-status="미확인" data-search="아이파크스위트 w동 아파트·주택 관리사무소 제주특별자치도 서귀포시 대정읍 에듀시티로228번길 3 원문은 e·w동을 한 줄(에듀시티로239번길 8)로 표기했으나 w동은 별도 건물(에듀시티로228번길 3). 관리사무소 전화는 공개 자료에서 확인되지 않음.">
+      <div class="lv-head">
+        <h3 class="lv-name">아이파크스위트 W동</h3>
+        <span class="lv-badge lv-badge-unv">확인 필요</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로228번길 3</p>
+      <div class="lv-unv"><strong>번호 확인 필요</strong>공개 자료에서 확인되지 않은 번호라 전화 버튼을 넣지 않았습니다. 아래 안내를 참고해 주세요.</div>
+      <p class="lv-note">원문은 E·W동을 한 줄(에듀시티로239번길 8)로 표기했으나 W동은 별도 건물(에듀시티로228번길 3). 관리사무소 전화는 공개 자료에서 확인되지 않음.</p>
+    </article>
+    <article class="lvcard" data-cat="apts" data-status="정상" data-search="아이파크스위트 r동 아파트·주택 관리사무소 제주특별자치도 서귀포시 대정읍 에듀시티로240번길 9 kb부동산·2022년 공개 안내 064-792-6664. 064-792-6664">
+      <div class="lv-head">
+        <h3 class="lv-name">아이파크스위트 R동</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 에듀시티로240번길 9</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647926664" aria-label="아이파크스위트 R동 전화 걸기 064-792-6664"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-792-6664</a>
+      </div>
+      <p class="lv-note">KB부동산·2022년 공개 안내 064-792-6664.</p>
+    </article>
+    <article class="lvcard" data-cat="apts" data-status="미확인" data-search="클라시움 아파트·주택 관리사무소 제주특별자치도 서귀포시 대정읍 글로벌에듀로 404 원문 전화를 공개 자료에서 확인하지 못함. 생활형숙박시설(2019년 준공, 1층 관리실). 010-8234-3122">
+      <div class="lv-head">
+        <h3 class="lv-name">클라시움</h3>
+        <span class="lv-badge lv-badge-unv">확인 필요</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 글로벌에듀로 404</p>
+      <div class="lv-unv"><strong>번호 확인 필요</strong>공개 자료에서 확인되지 않은 번호라 전화 버튼을 넣지 않았습니다. 아래 안내를 참고해 주세요.</div>
+      <p class="lv-note">원문 전화를 공개 자료에서 확인하지 못함. 생활형숙박시설(2019년 준공, 1층 관리실).</p>
+    </article>
+    <article class="lvcard" data-cat="apts" data-status="미확인" data-search="라임힐 아파트·주택 관리사무소 제주특별자치도 서귀포시 대정읍 영어도시로 77-6 원문 전화를 공개 자료에서 확인하지 못함. 68세대 연립(2019년 준공). 010-3930-1911">
+      <div class="lv-head">
+        <h3 class="lv-name">라임힐</h3>
+        <span class="lv-badge lv-badge-unv">확인 필요</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 영어도시로 77-6</p>
+      <div class="lv-unv"><strong>번호 확인 필요</strong>공개 자료에서 확인되지 않은 번호라 전화 버튼을 넣지 않았습니다. 아래 안내를 참고해 주세요.</div>
+      <p class="lv-note">원문 전화를 공개 자료에서 확인하지 못함. 68세대 연립(2019년 준공).</p>
+    </article>
+    <article class="lvcard" data-cat="apts" data-status="미확인" data-search="에디움 아파트·주택 관리사무소 제주특별자치도 서귀포시 대정읍 영어도시로 51 원문 전화(1899-9636)를 공개 자료에서 확인하지 못함. 39세대 연립(2019년 준공). 1899-9636">
+      <div class="lv-head">
+        <h3 class="lv-name">에디움</h3>
+        <span class="lv-badge lv-badge-unv">확인 필요</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 영어도시로 51</p>
+      <div class="lv-unv"><strong>번호 확인 필요</strong>공개 자료에서 확인되지 않은 번호라 전화 버튼을 넣지 않았습니다. 아래 안내를 참고해 주세요.</div>
+      <p class="lv-note">원문 전화(1899-9636)를 공개 자료에서 확인하지 못함. 39세대 연립(2019년 준공).</p>
+    </article>
+    <article class="lvcard" data-cat="apts" data-status="미확인" data-search="대경엘리시아3차 아파트·주택 관리사무소 제주특별자치도 서귀포시 대정읍 중산간서로 2432-2 정식 명칭 &#x27;대경엘리시아3차&#x27;(24세대, 2019년 준공). 원문 전화를 공개 자료에서 확인하지 못함. 010-3403-9118">
+      <div class="lv-head">
+        <h3 class="lv-name">대경엘리시아3차</h3>
+        <span class="lv-badge lv-badge-unv">확인 필요</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 중산간서로 2432-2</p>
+      <div class="lv-unv"><strong>번호 확인 필요</strong>공개 자료에서 확인되지 않은 번호라 전화 버튼을 넣지 않았습니다. 아래 안내를 참고해 주세요.</div>
+      <p class="lv-note">정식 명칭 &#x27;대경엘리시아3차&#x27;(24세대, 2019년 준공). 원문 전화를 공개 자료에서 확인하지 못함.</p>
+    </article>
+    <article class="lvcard" data-cat="apts" data-status="미확인" data-search="휴온아델리브더테라스 아파트·주택 관리사무소 제주특별자치도 서귀포시 대정읍 중산간서로 2312 정식 명칭 &#x27;휴온아델리브더테라스&#x27;(68세대, 2024년 3월 사용승인). 원문 전화를 공개 자료에서 확인하지 못함. 010-5575-7157">
+      <div class="lv-head">
+        <h3 class="lv-name">휴온아델리브더테라스</h3>
+        <span class="lv-badge lv-badge-unv">확인 필요</span>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 중산간서로 2312</p>
+      <div class="lv-unv"><strong>번호 확인 필요</strong>공개 자료에서 확인되지 않은 번호라 전화 버튼을 넣지 않았습니다. 아래 안내를 참고해 주세요.</div>
+      <p class="lv-note">정식 명칭 &#x27;휴온아델리브더테라스&#x27;(68세대, 2024년 3월 사용승인). 원문 전화를 공개 자료에서 확인하지 못함.</p>
+    </article>
+    <article class="lvcard" data-cat="apts" data-status="정상" data-search="제주푸르지오더퍼스트 아파트·주택 관리사무소 제주특별자치도 서귀포시 대정읍 서광남로 47 k-apt(푸르지오더퍼스트) 관리사무소 064-794-0028(팩스 0029). 2024년 2월 준공, 160세대. 064-794-0028">
+      <div class="lv-head">
+        <h3 class="lv-name">제주푸르지오더퍼스트</h3>
+      </div>
+      <p class="lv-addr">제주특별자치도 서귀포시 대정읍 서광남로 47</p>
+      <div class="lv-actions">
+        <a class="lv-tel" href="tel:0647940028" aria-label="제주푸르지오더퍼스트 전화 걸기 064-794-0028"><svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>064-794-0028</a>
+      </div>
+      <p class="lv-note">K-apt(푸르지오더퍼스트) 관리사무소 064-794-0028(팩스 0029). 2024년 2월 준공, 160세대.</p>
+    </article>
+    </div>
+    <div class="living-empty" id="livingEmpty" hidden>
+      <h3>조건에 맞는 곳이 없어요</h3>
+      <p>검색어를 바꾸거나 다른 분류를 눌러 보세요.</p>
+      <div class="empty-actions">
+        <button class="btn btn-primary btn-sm" id="livingResetEmpty" type="button">전체 보기</button>
+      </div>
+    </div>
+
+    <p class="living-foot">공개 정보 및 지도 기준으로 2026-12-26 확인한 자료이며, 방문·이용 전 운영시간과 연락처를 다시 확인해 주세요.</p>
+  </div>
+</section>
+
 <!-- ================= 대표 철학 ================= -->
 <section class="section section-alt" id="story" aria-labelledby="story-title">
   <div class="container">
@@ -4145,6 +5084,7 @@ window.JEJUEJUN_MAP_CONFIG = {
           <li>네이버페이 부동산: <a href="https://fin.land.naver.com/realtors/r1mRR1tUisMZ" target="_blank" rel="noopener noreferrer">전체 등록 매물 보기 ↗</a></li>
           <li>당근부동산: <a href="https://realty.daangn.com/biz-profiles/2927025" target="_blank" rel="noopener noreferrer">중개소 프로필 ↗</a></li>
           <li>데이터 출처: 국토교통부 실거래가 공개시스템 2026.12.25 조회 · 네이버페이 부동산 2026.12.25 23:40 조회</li>
+          <li>가이드: <a href="#guide">필독 가이드 21편</a> · <a href="#living">생활 가이드 56곳</a></li>
         </ul>
       </div>
     </div>
@@ -5040,5 +5980,128 @@ window.JEJUEJUN_MAP_CONFIG = {
 })();
 
 </script>
+
+<script>
+/* #guide 필독 가이드 분류 탭 · #living 생활 가이드 분류 탭 + 검색 */
+(function () {
+  "use strict";
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function $one(sel, root) { return (root || document).querySelector(sel); }
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // ---------- #guide 필독 가이드 ----------
+  var guide = document.getElementById("guide");
+  if (guide) {
+    var gCards = $all(".gcard", guide);
+    var gTabs = $all(".fg-tab", guide);
+    var gEmpty = document.getElementById("guideEmpty");
+    var gCat = "all";
+    function applyGuide() {
+      var shown = 0;
+      gCards.forEach(function (c) {
+        var ok = gCat === "all" || c.getAttribute("data-cat") === gCat;
+        c.classList.toggle("is-hidden", !ok);
+        if (ok) shown += 1;
+      });
+      if (gEmpty) gEmpty.hidden = shown !== 0;
+    }
+    gTabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        gCat = t.getAttribute("data-filter") || "all";
+        gTabs.forEach(function (x) {
+          var on = x === t;
+          x.classList.toggle("is-active", on);
+          x.setAttribute("aria-pressed", String(on));
+        });
+        applyGuide();
+      });
+    });
+    applyGuide();
+  }
+
+  // ---------- #living 생활 가이드 ----------
+  var living = document.getElementById("living");
+  if (living) {
+    var lCards = $all(".lvcard", living);
+    var lTabs = $all(".fg-tab", living);
+    var lSearch = document.getElementById("livingSearch");
+    var lClear = document.getElementById("livingClear");
+    var lEmpty = document.getElementById("livingEmpty");
+    var lMeta = document.getElementById("livingMeta");
+    var lReset = document.getElementById("livingResetEmpty");
+    var lCat = "all";
+    var lCatLabel = "전체";
+
+    function applyLiving() {
+      var raw = lSearch ? lSearch.value : "";
+      var q = raw.toLowerCase().replace(/\s+/g, " ").trim();
+      var tokens = q ? q.split(" ") : [];
+      var shown = 0;
+      lCards.forEach(function (c) {
+        var hay = c.getAttribute("data-search") || "";
+        var catOk = lCat === "all" || c.getAttribute("data-cat") === lCat;
+        var qOk = true;
+        for (var i = 0; i < tokens.length; i++) {
+          if (hay.indexOf(tokens[i]) === -1) { qOk = false; break; }
+        }
+        var ok = catOk && qOk;
+        c.classList.toggle("is-hidden", !ok);
+        if (ok) shown += 1;
+      });
+      if (lClear) lClear.classList.toggle("is-shown", q.length > 0);
+      if (lEmpty) lEmpty.hidden = shown !== 0;
+      if (lMeta) {
+        if (q) {
+          lMeta.innerHTML = (lCat === "all" ? "" : escHtml(lCatLabel) + "에서 ") +
+            "‘" + escHtml(raw.trim()) + "’ 검색 결과 <strong>" + shown + "곳</strong>";
+        } else if (lCat !== "all") {
+          lMeta.innerHTML = escHtml(lCatLabel) + " <strong>" + shown + "곳</strong>";
+        } else {
+          lMeta.innerHTML = "전체 <strong>" + lCards.length + "곳</strong>";
+        }
+      }
+    }
+    function resetLiving() {
+      lCat = "all";
+      lCatLabel = "전체";
+      if (lSearch) lSearch.value = "";
+      lTabs.forEach(function (x) {
+        var on = x.getAttribute("data-filter") === "all";
+        x.classList.toggle("is-active", on);
+        x.setAttribute("aria-pressed", String(on));
+      });
+      applyLiving();
+    }
+    lTabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        lCat = t.getAttribute("data-filter") || "all";
+        lCatLabel = t.getAttribute("data-label") || "전체";
+        lTabs.forEach(function (x) {
+          var on = x === t;
+          x.classList.toggle("is-active", on);
+          x.setAttribute("aria-pressed", String(on));
+        });
+        applyLiving();
+      });
+    });
+    if (lSearch) lSearch.addEventListener("input", applyLiving);
+    if (lClear) lClear.addEventListener("click", function () {
+      lSearch.value = "";
+      applyLiving();
+      lSearch.focus();
+    });
+    if (lReset) lReset.addEventListener("click", function () {
+      resetLiving();
+      if (lSearch) lSearch.focus();
+    });
+    applyLiving();
+  }
+})();
+</script>
+
 </body>
 </html>
