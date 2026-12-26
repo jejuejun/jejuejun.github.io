@@ -243,9 +243,9 @@ a.btn-cta:focus-visible,a.btn-cta-line:focus-visible{outline-color:rgba(242,100,
 .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:46px;align-items:center}
 .eyebrow-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);color:#CFE4F6;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px}
 .hero-slogan{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:16px 0 0;font-size:clamp(18px,2vw,24px);font-weight:800;letter-spacing:-.025em;line-height:1.25;color:#fff}
-.hero-slogan-badge{display:inline-flex;align-items:center;background:linear-gradient(135deg,#FF9A1F 0%,#F26419 100%);color:#0A1F36;font-size:clamp(20px,2.3vw,28px);font-weight:900;padding:5px 15px 6px;border-radius:12px;letter-spacing:-.035em;box-shadow:0 10px 24px rgba(242,100,25,.36)}
-.hero-slogan-sep{color:var(--tangerine-bright);font-weight:800}
-.hero-slogan-text{color:#fff}
+.hero-slogan-badge{display:inline-flex;align-items:center;background:linear-gradient(135deg,#FF9A1F 0%,#F26419 100%);color:#0A1F36;font-size:clamp(16px,2vw,25px);font-weight:900;padding:5px 14px 6px;border-radius:12px;letter-spacing:-.035em;line-height:1.3;box-shadow:0 10px 24px rgba(242,100,25,.36);word-break:keep-all}
+.hero-slogan-text{color:#fff;font-size:clamp(17px,1.85vw,23px);font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.hero-slogan-brand{color:var(--gold);font-weight:900}
 .hero-specialty{margin:12px 0 0;font-size:15px;font-weight:600;color:#9CCBF3;letter-spacing:-.01em}
 .hero h1{margin:12px 0 16px;font-size:clamp(31px,4.2vw,52px);line-height:1.17;font-weight:800;letter-spacing:-.035em;color:#fff}
 .hero h1 .hl{color:var(--gold)}
@@ -581,11 +581,20 @@ a.btn-cta:focus-visible,a.btn-cta-line:focus-visible{outline-color:rgba(242,100,
   .qr.qr-tel svg,.qr.qr-reg svg{color:#fff}
   .qr.qr-tel:hover,.qr.qr-reg:hover{background:var(--cta-hover);border-color:var(--cta-hover)}
 }
-@media (max-width:1160px){
+@media (max-width:1210px){
   .hero-grid{gap:34px}
   .main-nav a{padding:9px 7px;font-size:13.5px}
   .header-actions{gap:6px}
   .header-actions .btn{padding:10px 12px}
+}
+/* 상단 메뉴 7개(맞춤 찾기 포함) 기준: 1100px 이하는 햄버거 메뉴로 접고, 1101~1210px은 좁힌 메뉴로 맞춥니다 */
+@media (min-width:1025px) and (max-width:1100px){
+  .main-nav{display:none}
+  .main-nav.open{display:block;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 20px 34px rgba(14,42,71,.14);padding:8px 24px 18px}
+  .main-nav.open ul{flex-direction:column;align-items:stretch;gap:0}
+  .main-nav.open a{display:block;padding:14px 4px;border-bottom:1px solid var(--line);font-size:16px;border-radius:0}
+  .nav-toggle{display:inline-flex}
+  .header-actions{margin-left:auto}
 }
 @media (max-width:1024px){
   .main-nav{display:none}
@@ -707,6 +716,102 @@ a.btn-cta:focus-visible,a.btn-cta-line:focus-visible{outline-color:rgba(242,100,
 @media (max-width:480px){
   .lbtn-naver{padding:8px 9px;font-size:13px}
 }
+
+/* ---------- 맞춤 매물 추천 매칭기 (#match) ---------- */
+.main-nav a.nav-match{color:var(--cta-ink);background:var(--tangerine-soft);border:1px solid var(--tangerine-line)}
+.main-nav a.nav-match:hover{background:var(--tangerine);border-color:var(--tangerine);color:#fff}
+.main-nav.open a.nav-match{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;color:var(--cta-ink)}
+.match-box{background:#fff;border:1.5px solid var(--sky-line);border-radius:22px;padding:6px 22px 20px;box-shadow:var(--shadow-sm);margin-bottom:22px}
+.mform-row{display:grid;grid-template-columns:132px minmax(0,1fr);gap:6px 16px;align-items:start;padding:14px 0;border-top:1px dashed var(--line)}
+.mform-row:first-child{border-top:none}
+.mform-label{font-size:14.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;padding-top:10px;line-height:1.35}
+.mform-label small{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.mopts{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.mopt{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--body);font-size:14px;font-weight:700;cursor:pointer;line-height:1.3;letter-spacing:-.02em;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.mopt:hover{border-color:var(--sky);background:var(--sky-mist);color:var(--navy)}
+.mopt[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:800;box-shadow:0 6px 14px rgba(14,42,71,.2)}
+.mopt[aria-pressed="true"]:hover{background:var(--navy-800);border-color:var(--navy-800);color:#fff}
+.mkw-wrap{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mkw-input{width:100%;height:48px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:15px;color:var(--ink);outline:none}
+.mkw-input::placeholder{color:#8CA3B8}
+.mkw-input:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(43,132,212,.18)}
+.mkw-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mkw-chip{min-height:38px;padding:6px 13px;border-radius:999px;border:1.5px solid var(--sky-line);background:var(--sky-pale);color:var(--sky-deep);font-size:13px;font-weight:800;cursor:pointer;line-height:1.3}
+.mkw-chip:hover{border-color:var(--sky);background:var(--sky-soft)}
+.mkw-chip[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:#fff}
+.match-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;padding-top:16px;border-top:1px solid var(--line)}
+.match-results{scroll-margin-top:calc(var(--header-h) + 14px)}
+.match-meta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin:0 0 12px}
+.match-count{margin:0;font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.match-count b{color:var(--cta);font-size:19px}
+.match-cond{margin:0;font-size:13px;font-weight:700;color:var(--muted)}
+.match-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mcard{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0;box-shadow:0 4px 14px rgba(14,42,71,.05);transition:box-shadow .15s,transform .15s,border-color .15s}
+.mcard:hover{box-shadow:var(--shadow);border-color:var(--sky-line);transform:translateY(-2px)}
+.mcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.mbadges{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.mb{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;line-height:1.5;white-space:nowrap;letter-spacing:-.01em}
+.mb-walk{background:var(--cta);color:#fff}
+.mb-near{background:var(--sky-pale);color:var(--sky-deep);border:1px solid var(--sky-line)}
+.mb-shuttle{background:var(--navy);color:#fff}
+.mb-kw{background:var(--tangerine-soft);color:var(--cta-ink);border:1px solid var(--tangerine-line)}
+.mb-pyeong{background:var(--sky-mist);color:var(--muted);border:1px solid var(--line);font-weight:700}
+.match-more{display:flex;justify-content:center;margin-top:16px}
+.match-empty{text-align:center;padding:36px 20px;background:var(--sky-mist);border:1.5px dashed var(--sky-line);border-radius:20px}
+.match-empty h3{margin:0 0 8px;font-size:19px;font-weight:800;color:var(--navy)}
+.match-empty p{margin:0 auto;max-width:560px;font-size:14.5px;line-height:1.7;color:var(--body)}
+.match-empty .empty-actions{margin-top:16px}
+.match-cta{margin-top:22px;background:linear-gradient(135deg,#FFF6EC 0%,#FFF2E7 60%,#FFE9D8 100%);border:1.5px solid var(--tangerine-line);border-radius:22px;padding:22px}
+.match-cta h3{margin:0 0 4px;font-size:18px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.match-cta-head p{margin:0;font-size:13.5px;line-height:1.65;color:var(--body)}
+.match-cta-preview{margin:14px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.7;color:var(--ink);white-space:pre-line;font-family:inherit}
+.match-cta-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.school-guide{margin-top:30px}
+.school-guide-head{margin-bottom:14px}
+.school-guide-head h3{margin:0 0 4px;font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.025em}
+.school-guide-head p{margin:0;font-size:13.5px;line-height:1.65;color:var(--body)}
+.school-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.school-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0;box-shadow:0 4px 14px rgba(14,42,71,.05)}
+.school-card-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.school-tag{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:52px;padding:5px 8px;border-radius:10px;background:var(--navy);color:#fff;font-size:13px;font-weight:900;letter-spacing:.01em}
+.school-card h4{margin:0;font-size:14.5px;font-weight:800;color:var(--navy);line-height:1.3}
+.school-sub{margin:1px 0 0;font-size:11.5px;color:var(--muted);font-weight:600}
+.school-line{margin:0 0 6px;font-size:12.5px;line-height:1.65;color:var(--body)}
+.sl{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;margin-right:3px}
+.sl-walk{background:var(--tangerine-soft);color:var(--cta-ink);border:1px solid var(--tangerine-line)}
+.sl-near{background:var(--sky-pale);color:var(--sky-deep);border:1px solid var(--sky-line)}
+.school-card-foot{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.school-count{font-size:12px;font-weight:800;color:var(--sky-deep)}
+.school-pick{border:1.5px solid var(--tangerine-line);background:var(--tangerine-soft);color:var(--cta-ink);border-radius:999px;min-height:38px;padding:5px 12px;font-size:12.5px;font-weight:800;cursor:pointer;line-height:1.3}
+.school-pick:hover{background:var(--tangerine);border-color:var(--tangerine);color:#fff}
+.shuttle-card{margin-top:12px;background:linear-gradient(135deg,#0A1F36 0%,#0E2A47 55%,#143B63 100%);color:#fff;border-radius:18px;padding:18px 20px}
+.shuttle-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.shuttle-head h4{margin:0;font-size:16.5px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.shuttle-head h4 em{font-style:normal;color:var(--gold)}
+.shuttle-pick{border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;min-height:38px;padding:6px 14px;font-size:13px;font-weight:800;cursor:pointer}
+.shuttle-pick:hover{background:rgba(255,255,255,.2);border-color:#fff}
+.shuttle-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.shuttle-list li{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 12px 4px 6px;font-size:13px;font-weight:700;color:#EAF3FB;line-height:1.5}
+.sh-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--tangerine);color:#fff;font-size:11px;font-weight:900;flex:none}
+.sh-cnt{font-size:11.5px;color:#9CCBF3;font-weight:700}
+.shuttle-note{margin:10px 0 0;font-size:12px;color:#9CCBF3;line-height:1.6}
+@media (max-width:1180px){
+  .school-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .match-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .match-box{padding:4px 16px 16px}
+  .mform-row{grid-template-columns:1fr;gap:6px;padding:12px 0}
+  .mform-label{padding-top:0}
+  .match-cards{grid-template-columns:1fr}
+  .match-cta{padding:18px 16px}
+  .match-cta-btns .btn{flex:1 1 100%}
+  .match-actions .btn{flex:1 1 auto}
+  .shuttle-card{padding:16px}
+}
+@media (max-width:560px){
+  .school-grid{grid-template-columns:1fr}
+}
 </style>
 <!-- 지도 공급자 설정: 기본 google(표준 임베드, 키 불필요) / 네이버 지도는 ncpClientId만 넣고 provider를 "naver"로 -->
 <script>
@@ -755,6 +860,7 @@ window.JEJUEJUN_MAP_CONFIG = {
 
     <nav class="main-nav" id="mainNav" aria-label="주요 메뉴">
       <ul>
+        <li><a class="nav-match" href="#match">맞춤 찾기</a></li>
         <li><a href="#complex">단지별 매물</a></li>
         <li><a href="#register">상시 매물접수</a></li>
         <li><a href="#report">실거래 리포트</a></li>
@@ -800,7 +906,7 @@ window.JEJUEJUN_MAP_CONFIG = {
   <div class="container hero-grid">
     <div class="hero-copy">
       <span class="eyebrow-chip">제주 영어교육도시 · 서귀포시 대정읍</span>
-      <p class="hero-slogan"><strong class="hero-slogan-badge">알잘딱깔센</strong><span class="hero-slogan-sep" aria-hidden="true">—</span><span class="hero-slogan-text">알아서 잘 딱 깔끔하고 센스있게</span></p>
+      <p class="hero-slogan"><strong class="hero-slogan-badge">알아서 잘 딱 깔끔하게 센스있게</strong> <span class="hero-slogan-text">일해주는 <span class="hero-slogan-brand">제주이준부동산</span></span></p>
       <p class="hero-specialty">영어교육도시 아파트·오피스텔·상가 · 4대 국제학교(NLCS·KIS·BHA·SJA) 통학·셔틀 동선 · 학부모·교직원 맞춤 정주 케어</p>
       <h1 id="hero-title"><span class="hl">단점부터 먼저</span> 말하는<br><span class="hl2">제주 영어교육도시</span> 부동산</h1>
       <p class="hero-lead">
@@ -932,6 +1038,184 @@ window.JEJUEJUN_MAP_CONFIG = {
       <span class="qtxt"><strong>매물 내놓기 · 상시 매물접수</strong><span>비밀 보장 · 빠른 시세 안내 · 접수 문구 복사</span></span>
       <span class="qarrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
+  </div>
+</section>
+
+<!-- ================= 맞춤 매물 추천 매칭기 ================= -->
+<section class="section section-white" id="match" aria-labelledby="match-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">MATCH · 맞춤 매물 추천</span>
+      <h2 id="match-title">아이 학교·통학 방식으로 <span class="count-pill">맞춤 매물 추천</span></h2>
+      <p>자녀가 다니는 국제학교와 통학 방법, 거래 유형, 평형대를 고르면 현재 보유한 <strong>129건</strong> 매물에서 조건에 맞는 집을 실시간으로 골라 드립니다. 학교별 <strong>최우선 도보통학·인접 단지</strong>와 <strong>국제학교 전용 셔틀버스 운영 단지 10곳</strong>을 기준으로 매칭하고, 카드마다 매칭 이유를 표시합니다.</p>
+    </div>
+
+    <div class="match-box" id="matchForm" role="group" aria-label="맞춤 매물 조건 선택">
+      <div class="mform-row">
+        <div class="mform-label">자녀 학교<small>다니는 국제학교</small></div>
+        <div class="mopts" role="group" aria-label="자녀 학교" data-mgroup="school">
+          <button class="mopt" type="button" data-mvalue="all" aria-pressed="true">전체(상관없음)</button>
+          <button class="mopt" type="button" data-mvalue="nlcs" aria-pressed="false">NLCS</button>
+          <button class="mopt" type="button" data-mvalue="kis" aria-pressed="false">KIS</button>
+          <button class="mopt" type="button" data-mvalue="bha" aria-pressed="false">BHA</button>
+          <button class="mopt" type="button" data-mvalue="sja" aria-pressed="false">SJA</button>
+        </div>
+      </div>
+      <div class="mform-row">
+        <div class="mform-label">통학 방식<small>아이 통학 방법</small></div>
+        <div class="mopts" role="group" aria-label="통학 방식" data-mgroup="commute">
+          <button class="mopt" type="button" data-mvalue="both" aria-pressed="true">둘 다</button>
+          <button class="mopt" type="button" data-mvalue="walk" aria-pressed="false">도보통학 우선</button>
+          <button class="mopt" type="button" data-mvalue="shuttle" aria-pressed="false">전용 셔틀버스 운영단지</button>
+        </div>
+      </div>
+      <div class="mform-row">
+        <div class="mform-label">거래 유형<small>원하는 계약</small></div>
+        <div class="mopts" role="group" aria-label="거래 유형" data-mgroup="deal">
+          <button class="mopt" type="button" data-mvalue="all" aria-pressed="true">전체</button>
+          <button class="mopt" type="button" data-mvalue="rent" aria-pressed="false">월세·연세</button>
+          <button class="mopt" type="button" data-mvalue="jeonse" aria-pressed="false">전세</button>
+          <button class="mopt" type="button" data-mvalue="sale" aria-pressed="false">매매</button>
+        </div>
+      </div>
+      <div class="mform-row">
+        <div class="mform-label">평형대<small>공급 평수 기준</small></div>
+        <div class="mopts" role="group" aria-label="평형대" data-mgroup="pyeong">
+          <button class="mopt" type="button" data-mvalue="all" aria-pressed="true">전체</button>
+          <button class="mopt" type="button" data-mvalue="p20" aria-pressed="false">20평대</button>
+          <button class="mopt" type="button" data-mvalue="p30" aria-pressed="false">30평대</button>
+          <button class="mopt" type="button" data-mvalue="p40" aria-pressed="false">40평대</button>
+          <button class="mopt" type="button" data-mvalue="p50" aria-pressed="false">50평대+</button>
+        </div>
+      </div>
+      <div class="mform-row">
+        <div class="mform-label">원하는 옵션·단지<small>자유 입력·키워드</small></div>
+        <div class="mkw-wrap">
+          <input id="matchKw" class="mkw-input" type="text" inputmode="search" autocomplete="off" placeholder="예: 풀옵션, 테라스, 복층, 신축, 즉시입주, 단지명 (여러 개는 띄어쓰기로)" aria-label="원하는 옵션·단지·키워드">
+          <div class="mkw-chips" role="group" aria-label="자주 찾는 키워드">
+            <button class="mkw-chip" type="button" data-kw="풀옵션" aria-pressed="false">풀옵션</button>
+            <button class="mkw-chip" type="button" data-kw="테라스" aria-pressed="false">테라스</button>
+            <button class="mkw-chip" type="button" data-kw="복층" aria-pressed="false">복층</button>
+            <button class="mkw-chip" type="button" data-kw="신축" aria-pressed="false">신축</button>
+            <button class="mkw-chip" type="button" data-kw="반려동물" aria-pressed="false">반려동물</button>
+            <button class="mkw-chip" type="button" data-kw="즉시입주" aria-pressed="false">즉시입주</button>
+            <button class="mkw-chip" type="button" data-kw="탑층" aria-pressed="false">탑층</button>
+          </div>
+        </div>
+      </div>
+      <div class="match-actions">
+        <button class="btn btn-cta btn-lg" id="matchGo" type="button">추천 매물 보기</button>
+        <button class="btn btn-outline btn-lg" id="matchReset" type="button">조건 초기화</button>
+      </div>
+    </div>
+
+    <div class="match-results" id="matchResults">
+      <div class="match-meta">
+        <p class="match-count" id="matchCount" aria-live="polite">조건에 맞는 매물을 찾고 있습니다…</p>
+        <p class="match-cond" id="matchCond"></p>
+      </div>
+      <div class="match-cards" id="matchCards"></div>
+      <div class="match-empty" id="matchEmpty" hidden>
+        <h3>조건에 맞는 공개 매물이 없어요</h3>
+        <p>현재 조건과 꼭 맞는 공개 매물이 없어요. 비공개/예정 매물은 바로 문자로 물어보시면 찾아드립니다</p>
+        <div class="empty-actions">
+          <a class="btn btn-cta btn-lg" id="matchEmptySms" href="sms:01072700696">문자로 문의하기</a>
+          <a class="btn btn-cta-line btn-lg" href="tel:01072700696">전화 상담 010-7270-0696</a>
+        </div>
+      </div>
+      <div class="match-more">
+        <button class="btn btn-outline" id="matchMore" type="button" hidden>더 보기</button>
+      </div>
+    </div>
+
+    <div class="match-cta" id="matchCta">
+      <div class="match-cta-head">
+        <h3>이 조건 그대로 대표에게 문자 보내기</h3>
+        <p>선택한 조건이 아래 문구에 자동으로 들어갑니다. 버튼을 누르면 문자 앱이 열리고, 문구를 복사해 직접 보내셔도 됩니다.</p>
+      </div>
+      <p class="match-cta-preview" id="matchSmsPreview"></p>
+      <div class="match-cta-btns">
+        <a class="btn btn-cta btn-lg" id="matchSms" href="sms:01072700696">이 조건으로 문자 상담</a>
+        <button class="btn btn-cta-line btn-lg" id="matchCopy" type="button">문구 복사</button>
+        <a class="btn btn-cta-line btn-lg" href="tel:01072700696">전화 상담 010-7270-0696</a>
+      </div>
+    </div>
+
+    <div class="school-guide" aria-labelledby="school-guide-title">
+      <div class="school-guide-head">
+        <h3 id="school-guide-title">4대 국제학교 도보통학·전용 셔틀 한눈에 보기</h3>
+        <p>제주이준부동산중개 현장 기준으로 정리한 통학 지도입니다. 카드를 누르면 그 학교 도보통학 조건으로 바로 추천을 받아 볼 수 있습니다.</p>
+      </div>
+      <div class="school-grid">
+        <article class="school-card">
+          <div class="school-card-head">
+            <span class="school-tag">NLCS</span>
+            <div><h4>NLCS 제주</h4><p class="school-sub">노스런던컬리지에잇스쿨</p></div>
+          </div>
+          <p class="school-line"><span class="sl sl-walk">최우선 도보통학</span> 캐논스빌리지 1단지 · 캐논스빌리지 2단지 · 캐논스타운</p>
+          <p class="school-line"><span class="sl sl-near">보조 도보·인접</span> 해동그린앤골드</p>
+          <div class="school-card-foot">
+            <span class="school-count" data-school-count="nlcs"></span>
+            <button class="school-pick" type="button" data-school-pick="nlcs">NLCS 도보통학으로 찾기</button>
+          </div>
+        </article>
+        <article class="school-card">
+          <div class="school-card-head">
+            <span class="school-tag">KIS</span>
+            <div><h4>KIS 제주</h4><p class="school-sub">한국국제학교</p></div>
+          </div>
+          <p class="school-line"><span class="sl sl-walk">최우선 도보통학</span> 라온프라이빗에듀 · 한신더휴</p>
+          <p class="school-line"><span class="sl sl-near">보조 도보·인접</span> 삼정 G.EDU(삼정지에듀) · 해동그린앤골드</p>
+          <div class="school-card-foot">
+            <span class="school-count" data-school-count="kis"></span>
+            <button class="school-pick" type="button" data-school-pick="kis">KIS 도보통학으로 찾기</button>
+          </div>
+        </article>
+        <article class="school-card">
+          <div class="school-card-head">
+            <span class="school-tag">BHA</span>
+            <div><h4>BHA</h4><p class="school-sub">브랭섬홀 아시아</p></div>
+          </div>
+          <p class="school-line"><span class="sl sl-walk">최우선 도보통학</span> 해동그린앤골드 ('배움의 길' 횡단보도 없이 바로 도보)</p>
+          <p class="school-line"><span class="sl sl-near">보조 도보·인접</span> 라온프라이빗에듀 · 한신더휴 · 삼정 G.EDU(삼정지에듀)</p>
+          <div class="school-card-foot">
+            <span class="school-count" data-school-count="bha"></span>
+            <button class="school-pick" type="button" data-school-pick="bha">BHA 도보통학으로 찾기</button>
+          </div>
+        </article>
+        <article class="school-card">
+          <div class="school-card-head">
+            <span class="school-tag">SJA</span>
+            <div><h4>SJA 제주</h4><p class="school-sub">세인트존스베리아카데미</p></div>
+          </div>
+          <p class="school-line"><span class="sl sl-walk">최우선 도보통학</span> 한신더휴 · 라온프라이빗에듀</p>
+          <p class="school-line"><span class="sl sl-near">보조 도보·인접</span> 삼정 G.EDU(삼정지에듀) · 제주 푸르지오 더 퍼스트 · 한화 꿈에그린 · 아이파크스위트 E·W·R동</p>
+          <div class="school-card-foot">
+            <span class="school-count" data-school-count="sja"></span>
+            <button class="school-pick" type="button" data-school-pick="sja">SJA 도보통학으로 찾기</button>
+          </div>
+        </article>
+      </div>
+      <div class="shuttle-card">
+        <div class="shuttle-head">
+          <h4>국제학교 전용 셔틀버스 운영 단지 <em>10곳</em> <small style="font-size:12px;font-weight:600;color:#9CCBF3">· 현장 확인 기준</small></h4>
+          <button class="shuttle-pick" type="button" data-shuttle-pick="1">셔틀 운영 단지만 보기</button>
+        </div>
+        <ol class="shuttle-list">
+          <li><span class="sh-num">1</span>한화 꿈에그린<span class="sh-cnt" data-shuttle-count="gg"></span></li>
+          <li><span class="sh-num">2</span>아이파크스위트 E동<span class="sh-cnt" data-shuttle-count="ipark-e"></span></li>
+          <li><span class="sh-num">3</span>아이파크스위트 W동<span class="sh-cnt" data-shuttle-count="ipark-w"></span></li>
+          <li><span class="sh-num">4</span>아이파크스위트 R동<span class="sh-cnt" data-shuttle-count="ipark-r"></span></li>
+          <li><span class="sh-num">5</span>삼정 G.EDU<span class="sh-cnt" data-shuttle-count="samjeong"></span></li>
+          <li><span class="sh-num">6</span>보성라임힐<span class="sh-cnt" data-shuttle-count="limehill"></span></li>
+          <li><span class="sh-num">7</span>제주 푸르지오 더 퍼스트<span class="sh-cnt" data-shuttle-count="prugio"></span></li>
+          <li><span class="sh-num">8</span>콘스텔라<span class="sh-cnt" data-shuttle-count="constella"></span></li>
+          <li><span class="sh-num">9</span>휴온아델리브더테라스<span class="sh-cnt" data-shuttle-count="huon"></span></li>
+          <li><span class="sh-num">10</span>신화빌라스<span class="sh-cnt" data-shuttle-count="sinhwa-villas"></span></li>
+        </ol>
+        <p class="shuttle-note">※ 전용 셔틀버스는 국제학교 재학생 기준으로 운영되며, 노선·정류장·운영 시간은 학교와 단지 사정에 따라 달라질 수 있습니다. 계약 전 최신 운행 정보를 꼭 확인해 드립니다.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -4337,6 +4621,399 @@ window.JEJUEJUN_MAP_CONFIG = {
       });
     }
   }
+
+  // ---------- 맞춤 매물 추천 매칭기 (#match) ----------
+  var mCardsEl = document.getElementById("matchCards");
+  if (mCardsEl) {
+    var M_SCHOOLS = {
+      nlcs: { label: "NLCS", full: "노스런던컬리지에잇스쿨", walk: ["canon-1", "canon-2", "canon-town"], near: ["haedong"] },
+      kis: { label: "KIS", full: "한국국제학교", walk: ["raon", "hanshin"], near: ["samjeong", "haedong"] },
+      bha: { label: "BHA", full: "브랭섬홀 아시아", walk: ["haedong"], near: ["raon", "hanshin", "samjeong"] },
+      sja: { label: "SJA", full: "세인트존스베리아카데미", walk: ["hanshin", "raon"], near: ["samjeong", "prugio", "gg", "ipark-e", "ipark-w", "ipark-r"] }
+    };
+    var M_SCHOOL_ORDER = ["nlcs", "kis", "bha", "sja"];
+    var M_SHUTTLE = ["gg", "ipark-e", "ipark-w", "ipark-r", "samjeong", "limehill", "prugio", "constella", "huon", "sinhwa-villas"];
+    var M_COMMUTE_LABEL = { both: "둘 다", walk: "도보통학 우선", shuttle: "전용 셔틀버스 운영단지" };
+    var M_DEAL_LABEL = { all: "전체", rent: "월세·연세", jeonse: "전세", sale: "매매" };
+    var M_DEAL_TEXT = { sale: "매매", jeonse: "전세", rent: "월세·연세" };
+    var M_PYEONG_LABEL = { all: "전체", p20: "20평대", p30: "30평대", p40: "40평대", p50: "50평대+" };
+    var M_PAGE = 9;
+    var mIsIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || "");
+    var mState = { school: "all", commute: "both", deal: "all", pyeong: "all", terms: [], raw: [], shown: M_PAGE };
+    var mSectionEl = document.getElementById("match");
+    var mCountEl = document.getElementById("matchCount");
+    var mCondEl = document.getElementById("matchCond");
+    var mEmptyEl = document.getElementById("matchEmpty");
+    var mMoreEl = document.getElementById("matchMore");
+    var mKwInput = document.getElementById("matchKw");
+    var mPreviewEl = document.getElementById("matchSmsPreview");
+    var mSmsEl = document.getElementById("matchSms");
+    var mEmptySmsEl = document.getElementById("matchEmptySms");
+    var mCopyEl = document.getElementById("matchCopy");
+    var mGoEl = document.getElementById("matchGo");
+    var mResetEl = document.getElementById("matchReset");
+    var mResultsEl = document.getElementById("matchResults");
+    var SVG_PHONE = '<svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>';
+    var SVG_MSG = '<svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-msg"/></svg>';
+    var SVG_LINK = '<svg class="ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-link"/></svg>';
+
+    function mEsc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+    function mNorm(s) { return String(s || "").toLowerCase().replace(/\s+/g, ""); }
+    function mHas(arr, v) { return arr.indexOf(v) !== -1; }
+
+    // 단지 코드 → 화면 표기 단지명 (단지 선택 칩에서 읽음)
+    var mComplexNames = {};
+    $all(".cchip[data-complex]").forEach(function (ch) {
+      var nm = $one(".cchip-name", ch);
+      if (nm) mComplexNames[ch.getAttribute("data-complex")] = nm.textContent.trim();
+    });
+
+    // 매물 카드(.lcard) 129건에서 매칭에 필요한 정보를 읽어 둡니다.
+    var mItems = $all(".lcard[data-idx]").map(function (c) {
+      var nameEl = $one(".lcard-name", c);
+      var pm = $one(".lcard-price strong", c);
+      var pu = $one(".lcard-price small", c);
+      var cm = $one(".lcard-comment", c);
+      var specs = $all(".lcard-specs li", c);
+      var pyEl = $one(".lcard-specs li.pyeong", c);
+      var pyNum = null;
+      if (pyEl) {
+        var mm = (pyEl.textContent || "").match(/(\d+(?:\.\d+)?)\s*평/);
+        if (mm) pyNum = parseFloat(mm[1]);
+      }
+      var band = null;
+      if (pyNum != null) {
+        if (pyNum >= 50) band = "p50";
+        else if (pyNum >= 40) band = "p40";
+        else if (pyNum >= 30) band = "p30";
+        else if (pyNum >= 20) band = "p20";
+      }
+      var pyLabel = pyNum == null ? "" : (band ? M_PYEONG_LABEL[band] : (Math.round(pyNum) + "평"));
+      var deal = c.getAttribute("data-deal") || "";
+      var complex = c.getAttribute("data-complex") || "";
+      var walkSchools = [], nearSchools = [];
+      M_SCHOOL_ORDER.forEach(function (k) {
+        if (mHas(M_SCHOOLS[k].walk, complex)) walkSchools.push(k);
+        if (mHas(M_SCHOOLS[k].near, complex)) nearSchools.push(k);
+      });
+      var naver = $one("a.lbtn-naver", c);
+      var sms = $one("a.lbtn-sms", c);
+      var foot = $one(".lcard-foot span", c);
+      var hay = mNorm([
+        nameEl ? nameEl.textContent : "",
+        cm ? cm.textContent : "",
+        specs.map(function (li) { return li.textContent; }).join(" "),
+        c.getAttribute("data-name") || "",
+        mComplexNames[complex] || "",
+        M_DEAL_TEXT[deal] || ""
+      ].join(" "));
+      return {
+        idx: parseInt(c.getAttribute("data-idx"), 10) || 0,
+        deal: deal,
+        complex: complex,
+        date: c.getAttribute("data-date") || "",
+        name: (nameEl ? nameEl.textContent : "").trim(),
+        priceMain: pm ? pm.textContent : "",
+        priceUnit: pu ? pu.textContent : "",
+        specsHtml: specs.map(function (li) { return li.outerHTML; }).join(""),
+        comment: cm ? cm.textContent : "",
+        naverHref: naver ? naver.getAttribute("href") : "#",
+        smsHref: sms ? sms.getAttribute("href") : "sms:01072700696",
+        footLeft: foot ? foot.textContent : "",
+        pyNum: pyNum,
+        band: band,
+        pyLabel: pyLabel,
+        walkSchools: walkSchools,
+        nearSchools: nearSchools,
+        isShuttle: mHas(M_SHUTTLE, complex),
+        hay: hay,
+        _score: 0
+      };
+    });
+
+    function mReadInput() {
+      var raw = (mKwInput && mKwInput.value ? mKwInput.value : "").trim();
+      mState.raw = raw ? raw.split(/\s+/).filter(function (t) { return t.length > 0; }) : [];
+      var terms = [], seen = {};
+      mState.raw.forEach(function (t) {
+        var n = mNorm(t);
+        if (n && !seen[n]) { seen[n] = true; terms.push(n); }
+      });
+      mState.terms = terms;
+    }
+
+    function mPasses(it) {
+      if (mState.deal !== "all" && it.deal !== mState.deal) return false;
+      if (mState.pyeong !== "all" && it.band !== mState.pyeong) return false;
+      for (var i = 0; i < mState.terms.length; i++) {
+        if (it.hay.indexOf(mState.terms[i]) === -1) return false;
+      }
+      var school = mState.school, commute = mState.commute;
+      if (school === "all") {
+        if (commute === "walk") return it.walkSchools.length > 0 || it.nearSchools.length > 0;
+        if (commute === "shuttle") return it.isShuttle;
+        return true;
+      }
+      var isWalk = mHas(it.walkSchools, school);
+      var isNear = mHas(it.nearSchools, school);
+      if (commute === "walk") return isWalk || isNear;
+      if (commute === "shuttle") return it.isShuttle;
+      return isWalk || isNear || it.isShuttle;
+    }
+
+    function mScore(it) {
+      var s = 0, school = mState.school, commute = mState.commute;
+      if (school !== "all") {
+        if (mHas(it.walkSchools, school)) s += 100;
+        else if (mHas(it.nearSchools, school)) s += 55;
+        if (it.isShuttle && commute !== "walk") s += 35;
+      } else {
+        if (it.walkSchools.length) s += 70;
+        else if (it.nearSchools.length) s += 35;
+        if (it.isShuttle && commute !== "walk") s += 20;
+      }
+      if (mState.terms.length) s += 25;
+      if (it.deal === "rent" || it.deal === "jeonse") s += 4;
+      return s;
+    }
+
+    function mSchoolText(keys) {
+      return keys.map(function (k) { return M_SCHOOLS[k].label; }).join("·");
+    }
+
+    function mBadges(it) {
+      var b = [];
+      var school = mState.school, commute = mState.commute;
+      if (school !== "all") {
+        var lb = M_SCHOOLS[school].label;
+        if (mHas(it.walkSchools, school)) b.push({ cls: "mb-walk", text: lb + " 도보통학" });
+        else if (mHas(it.nearSchools, school)) b.push({ cls: "mb-near", text: lb + " 도보 인접" });
+        if (it.isShuttle && commute !== "walk") b.push({ cls: "mb-shuttle", text: "전용 셔틀버스" });
+      } else if (commute === "walk") {
+        if (it.walkSchools.length) b.push({ cls: "mb-walk", text: mSchoolText(it.walkSchools) + " 도보통학" });
+        else if (it.nearSchools.length) b.push({ cls: "mb-near", text: mSchoolText(it.nearSchools) + " 도보 인접" });
+      } else if (commute === "shuttle") {
+        if (it.isShuttle) b.push({ cls: "mb-shuttle", text: "전용 셔틀버스" });
+      } else {
+        if (it.walkSchools.length) b.push({ cls: "mb-walk", text: mSchoolText(it.walkSchools) + " 도보통학" });
+        else if (it.nearSchools.length) b.push({ cls: "mb-near", text: mSchoolText(it.nearSchools) + " 도보 인접" });
+        if (it.isShuttle) b.push({ cls: "mb-shuttle", text: "전용 셔틀버스" });
+      }
+      if (mState.terms.length) {
+        b.push({ cls: "mb-kw", text: mState.terms.length === 1 ? "‘" + mState.raw[0] + "’ 일치" : "키워드 " + mState.terms.length + "개 일치" });
+      }
+      if (it.pyLabel) b.push({ cls: "mb-pyeong", text: it.pyLabel });
+      return b;
+    }
+
+    function mCardHtml(it, badges) {
+      var bHtml = "";
+      for (var i = 0; i < badges.length; i++) bHtml += '<span class="mb ' + badges[i].cls + '">' + mEsc(badges[i].text) + "</span>";
+      return '<article class="mcard">' +
+        '<div class="mcard-top"><span class="deal deal-' + mEsc(it.deal) + '">' + mEsc(M_DEAL_TEXT[it.deal] || "") + '</span><div class="mbadges">' + bHtml + "</div></div>" +
+        '<h3 class="lcard-name">' + mEsc(it.name) + "</h3>" +
+        '<p class="lcard-price"><strong>' + mEsc(it.priceMain) + "</strong><small>" + mEsc(it.priceUnit) + "</small></p>" +
+        '<ul class="lcard-specs">' + it.specsHtml + "</ul>" +
+        '<p class="lcard-comment">' + mEsc(it.comment) + "</p>" +
+        '<div class="lcard-actions">' +
+          '<a class="lbtn" href="tel:01072700696" aria-label="전화 문의">' + SVG_PHONE + "전화</a>" +
+          '<a class="lbtn lbtn-sms" href="' + mEsc(it.smsHref) + '" aria-label="문자 문의">' + SVG_MSG + "문자</a>" +
+          '<a class="lbtn lbtn-naver" href="' + mEsc(it.naverHref) + '" target="_blank" rel="noopener noreferrer" aria-label="네이버페이 부동산에서 이 매물 보기">' + SVG_LINK + "네이버 보기 ↗</a>" +
+        "</div>" +
+        '<p class="lcard-foot"><span>' + mEsc(it.footLeft) + "</span><span>제주이준부동산중개</span></p>" +
+        "</article>";
+    }
+
+    function mSummary() {
+      var parts = [];
+      parts.push(mState.school === "all" ? "학교 상관없음" : M_SCHOOLS[mState.school].label);
+      parts.push(M_COMMUTE_LABEL[mState.commute]);
+      parts.push(mState.deal === "all" ? "전체 거래" : M_DEAL_LABEL[mState.deal]);
+      parts.push(mState.pyeong === "all" ? "전체 평형" : M_PYEONG_LABEL[mState.pyeong]);
+      if (mState.raw.length) parts.push("키워드 " + mState.raw.join(" "));
+      return "선택 조건 · " + parts.join(" · ");
+    }
+
+    function mMessage(total) {
+      var lines = ["[제주이준부동산 맞춤 매물 문의]"];
+      lines.push("· 자녀 학교: " + (mState.school === "all" ? "상관없음" : M_SCHOOLS[mState.school].label + " (" + M_SCHOOLS[mState.school].full + ")"));
+      lines.push("· 통학 방식: " + M_COMMUTE_LABEL[mState.commute]);
+      lines.push("· 거래 유형: " + (mState.deal === "all" ? "전체" : M_DEAL_LABEL[mState.deal]));
+      lines.push("· 평형대: " + (mState.pyeong === "all" ? "전체" : M_PYEONG_LABEL[mState.pyeong]));
+      if (mState.raw.length) lines.push("· 키워드: " + mState.raw.join(", "));
+      lines.push("");
+      if (total > 0) lines.push("홈페이지에서 조건에 맞는 매물 " + total + "건을 봤습니다. 가능한 매물과 임장 일정을 알려 주세요.");
+      else lines.push("현재 조건과 꼭 맞는 공개 매물이 없어요. 비공개/예정 매물은 바로 문자로 물어보시면 찾아드립니다.");
+      return lines.join("\n");
+    }
+
+    function mSyncButtons() {
+      if (!mSectionEl) return;
+      $all(".mopt", mSectionEl).forEach(function (b) {
+        var g = b.parentNode ? b.parentNode.getAttribute("data-mgroup") : null;
+        if (g) b.setAttribute("aria-pressed", String(mState[g] === b.getAttribute("data-mvalue")));
+      });
+      $all(".mkw-chip", mSectionEl).forEach(function (b) {
+        b.setAttribute("aria-pressed", String(mHas(mState.terms, mNorm(b.getAttribute("data-kw")))));
+      });
+    }
+
+    function mRender() {
+      mReadInput();
+      var matched = mItems.filter(mPasses);
+      matched.forEach(function (it) { it._score = mScore(it); });
+      matched.sort(function (a, b) {
+        return (b._score - a._score) || String(b.date).localeCompare(String(a.date)) || (a.idx - b.idx);
+      });
+      var total = matched.length;
+      var vis = matched.slice(0, mState.shown);
+      var html = "";
+      for (var i = 0; i < vis.length; i++) html += mCardHtml(vis[i], mBadges(vis[i]));
+      mCardsEl.innerHTML = html;
+      mCardsEl.hidden = total === 0;
+      if (mCountEl) {
+        mCountEl.innerHTML = total
+          ? "조건에 맞는 매물 <b>" + total + "건</b>" + (total > vis.length ? " · 지금 " + vis.length + "건 표시" : "")
+          : "조건에 맞는 공개 매물 <b>0건</b>";
+      }
+      if (mCondEl) mCondEl.textContent = mSummary();
+      if (mEmptyEl) mEmptyEl.hidden = total !== 0;
+      if (mMoreEl) {
+        mMoreEl.hidden = total <= vis.length;
+        mMoreEl.textContent = "더 보기 (" + vis.length + " / " + total + "건)";
+      }
+      var msg = mMessage(total);
+      if (mPreviewEl) mPreviewEl.textContent = msg;
+      var href = "sms:01072700696" + (mIsIOS ? "&body=" : "?body=") + encodeURIComponent(msg);
+      if (mSmsEl) mSmsEl.href = href;
+      if (mEmptySmsEl) mEmptySmsEl.href = href;
+      mSyncButtons();
+    }
+
+    function mScrollToResults() {
+      if (!mResultsEl) return;
+      try { mResultsEl.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      catch (e) { mResultsEl.scrollIntoView(); }
+    }
+
+    if (mSectionEl) {
+      $all(".mopt", mSectionEl).forEach(function (b) {
+        b.addEventListener("click", function () {
+          var g = b.parentNode ? b.parentNode.getAttribute("data-mgroup") : null;
+          if (!g) return;
+          mState[g] = b.getAttribute("data-mvalue");
+          mState.shown = M_PAGE;
+          mRender();
+        });
+      });
+      $all(".mkw-chip", mSectionEl).forEach(function (b) {
+        b.addEventListener("click", function () {
+          mReadInput();
+          var n = mNorm(b.getAttribute("data-kw"));
+          var out = [];
+          if (mHas(mState.terms, n)) {
+            mState.raw.forEach(function (t) { if (mNorm(t) !== n) out.push(t); });
+          } else {
+            out = mState.raw.concat([b.getAttribute("data-kw")]);
+          }
+          if (mKwInput) mKwInput.value = out.join(" ");
+          mState.shown = M_PAGE;
+          mRender();
+        });
+      });
+      $all("[data-school-pick]", mSectionEl).forEach(function (b) {
+        b.addEventListener("click", function () {
+          mState.school = b.getAttribute("data-school-pick");
+          mState.commute = "walk";
+          mState.shown = M_PAGE;
+          mRender();
+          mScrollToResults();
+        });
+      });
+      $all("[data-shuttle-pick]", mSectionEl).forEach(function (b) {
+        b.addEventListener("click", function () {
+          mState.school = "all";
+          mState.commute = "shuttle";
+          mState.shown = M_PAGE;
+          mRender();
+          mScrollToResults();
+        });
+      });
+    }
+
+    var mTimer = null;
+    if (mKwInput) {
+      mKwInput.addEventListener("input", function () {
+        clearTimeout(mTimer);
+        mTimer = setTimeout(function () {
+          mState.shown = M_PAGE;
+          mRender();
+        }, 120);
+      });
+      mKwInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); mState.shown = M_PAGE; mRender(); }
+      });
+    }
+    if (mGoEl) {
+      mGoEl.addEventListener("click", function () {
+        mState.shown = M_PAGE;
+        mRender();
+        mScrollToResults();
+      });
+    }
+    if (mResetEl) {
+      mResetEl.addEventListener("click", function () {
+        mState.school = "all";
+        mState.commute = "both";
+        mState.deal = "all";
+        mState.pyeong = "all";
+        mState.raw = [];
+        mState.terms = [];
+        mState.shown = M_PAGE;
+        if (mKwInput) mKwInput.value = "";
+        mRender();
+        showToast("조건을 초기화했습니다");
+      });
+    }
+    if (mMoreEl) {
+      mMoreEl.addEventListener("click", function () {
+        mState.shown += M_PAGE;
+        mRender();
+      });
+    }
+    if (mCopyEl) {
+      mCopyEl.addEventListener("click", function () {
+        var msg = mPreviewEl ? mPreviewEl.textContent : "";
+        copyText(msg, function (ok) {
+          showToast(ok ? "상담 문구가 복사되었습니다. 문자에 붙여넣어 보내 주세요" : "복사가 되지 않으면 미리보기 문구를 길게 눌러 직접 복사해 주세요");
+        });
+      });
+    }
+
+    // 학교별·셔틀단지별 보유 매물 숫자 표시
+    $all("[data-school-count]").forEach(function (el) {
+      var k = el.getAttribute("data-school-count");
+      var w = 0, nr = 0;
+      mItems.forEach(function (it) {
+        if (mHas(it.walkSchools, k)) w++;
+        else if (mHas(it.nearSchools, k)) nr++;
+      });
+      el.textContent = "보유 매물 " + (w + nr) + "건 · 도보권 " + w + "건, 인접 " + nr + "건";
+    });
+    $all("[data-shuttle-count]").forEach(function (el) {
+      var code = el.getAttribute("data-shuttle-count");
+      var n = 0;
+      mItems.forEach(function (it) { if (it.complex === code) n++; });
+      el.textContent = n + "건";
+    });
+
+    mRender();
+  }
+
   // ---------- 지도: NCP Maps Client ID를 넣으면 네이버 지도로 전환 ----------
   var mapCfg = window.JEJUEJUN_MAP_CONFIG || {};
   if (mapCfg.provider === "naver" && mapCfg.ncpClientId) {
