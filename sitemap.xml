@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  제주이준부동산중개 공식 홈페이지 사이트맵 (2026-12-26)
+  배포 전·후 아래 jejuejun.github.io 을 확정 도메인으로 모두 치환하세요.
+  예: https://jejuejun.com  (끝에 / 없이, https 포함)
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://jejuejun.github.io/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

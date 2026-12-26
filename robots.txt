@@ -1,0 +1,7 @@
+# 제주이준부동산중개 공식 홈페이지 (2026-12-26)
+# 검색엔진 크롤링 허용
+User-agent: *
+Allow: /
+
+# 배포 후 jejuejun.github.io 을 확정 도메인으로 바꿔 주세요. (예: https://jejuejun.com)
+Sitemap: https://jejuejun.github.io/sitemap.xml
